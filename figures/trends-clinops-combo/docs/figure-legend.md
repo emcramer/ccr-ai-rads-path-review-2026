@@ -47,23 +47,26 @@ pathology's eight divide 2/3/3 across 510(k), De Novo, and premarket approval. R
 iterates inside device categories that already exist; pathology has had to establish a new
 one almost every time.
 **C,** Modality combinations used by **primary research** papers in each of four themes.
-Rows are the fifteen data modalities, coloured by modality group; a filled dot marks a
+Rows are fourteen data modalities, coloured by modality group; a filled dot marks a
 modality present in a combination, and joined dots mark modalities used together. Bar
 height is that combination's share of the theme's own papers; the hatched column holds all
-remaining combinations, so the bars sum to the theme total and nothing is hidden.
-Multimodal integration is defined by combination, so C draws only its papers carrying two
-or more modalities: 2,727 of the theme's primary-research papers.
+remaining combinations, including any with a data type outside the fourteen rows, so the
+bars sum to the theme total and nothing is hidden. Multimodal integration is defined by
+combination, so C draws only its papers carrying two or more modalities: 2,753 of the
+theme's 3,936 primary-research papers. Papers whose abstract names no identifiable modality
+are left out of C.
 **D,** Papers per year in **all article types**, including reviews and perspectives, so the
 panel measures attention rather than practice. Two plots with separate linear y axes: the
-lower axis is about 27 times finer than the upper, and the dashed rule marks the lower
-plot's full range. Foundation models, multimodal integration, and clinical applications are
+lower axis is about 25 times finer than the upper, and the shaded strip under the dashed
+rule is the lower plot's full range, enlarged below as the arrow at left shows. Foundation models, multimodal integration, and clinical applications are
 each divided by clinical domain — radiology, pathology, or cross-specialty for papers using
 both. Colour and marker denote domain; dash pattern denotes theme. Papers using no imaging
 or report data carry no domain and appear on no divided line.
 
-Papers were retrieved from PubMed on 1 September 2026 and labelled by matching a versioned
-term dictionary against each title and abstract; of 44,625 records, 43,079 were retained
-for D, of which 36,321 are primary research and form C. A modality is counted when the work
+Papers were retrieved from PubMed on 29 September 2026 and labelled by matching a versioned
+term dictionary against each title and abstract; of 45,004 records, 43,434 were retained
+for D. Of these, 36,584 are primary research, and the 33,137 of them with an identifiable
+modality form C. A modality is counted when the work
 required it during training, and labelling is multi-label, so every count is an upper bound
 on demonstrated use. Device counts are from the FDA Artificial Intelligence-Enabled Medical
 Devices list through 27 March 2026, and include a device only where its authorized
@@ -98,13 +101,13 @@ as a share of each field's own total. \textbf{(C)} Modality combinations used by
 research papers in each of four themes; bar height is that combination's share of the
 theme's own papers and the hatched column holds all remaining combinations, so nothing is
 hidden. \textbf{(D)} Papers per year in all article types, so the panel measures attention
-rather than practice; two plots with separate linear y axes, the lower about 27 times finer.
+rather than practice; two plots with separate linear y axes, the lower about 25 times finer.
 Colour and marker denote clinical domain, dash pattern denotes theme.
 Panels A--B, C, and D carry three different populations---authorized devices, primary
 research, and all article types---and no number from one may be quoted against another.
 Counts include a device only where its authorized indication names cancer and are therefore
 a floor; authorization is permission to market, not evidence of deployment or of benefit.
-Data: PubMed, retrieved 1 September 2026; FDA Artificial Intelligence-Enabled Medical
+Data: PubMed, retrieved 29 September 2026; FDA Artificial Intelligence-Enabled Medical
 Devices list, decisions through 27 March 2026~\cite{FDA2025AIDeviceList}.}
 \label{fig:landscape}
 \end{figure*}
@@ -138,9 +141,10 @@ summary sheets concatenated — so each number still traces to the pipeline that
 
 | Claim | Section of the summary |
 |---|---|
-| 2,727 multimodal primary-research papers; per-theme n | Trends, Panel A table |
-| 43,079 retained, 36,321 primary research | Trends, corpus line, and the classification report |
-| lower axis 27× finer than the upper | Trends, Panel B, `lower y scale` |
+| 2,753 of 3,936 multimodal primary-research papers; per-theme n | Trends, Panel A table; `papers_per_theme_primary_research` in `../trends-figure/data/processed/run_manifest.json` |
+| 45,004 records, 43,434 retained, 36,584 primary research | Trends, corpus line, and the classification report |
+| 33,137 with an identifiable modality (36,584 − 3,447) | `../trends-figure/data/processed/exclusions.csv`, `modality_not_determined` |
+| lower axis 25× finer than the upper | Trends, Panel B, `lower y scale` |
 | 193 radiology, 8 pathology; 107 + 86 | Clinical operations, Panel A totals |
 | 24-fold and 13-fold gaps | same, `gap` line (24.1× and 13.4×) |
 | 185 of 193 are 510(k), 96% | same, Panel B (95.9%) |

@@ -172,6 +172,22 @@ column, and the B/D staggered-letter decision from 2026-09-09) is orthogonal to 
 is on which side, so it was not revisited. `panel_c_title_x`/`panel_d_title_x` are fractions
 of each block's own width and needed no change either.
 
+## 2026-09-29 — Rebuilt against the trends refresh from `dev`
+
+Merged `origin/dev` (`9216dd3`, "update trends"): a new PubMed pull (29 September 2026,
+43,434 papers retained), Panel A's undetermined-modality papers dropped and its Other row
+removed, and Panel B's band-to-plot bracket arrow with the green band. All of these were
+decided in `../trends-figure/docs/DECISIONS.md` and nothing about them was decided here.
+The combined figure picks them up through its imports without any code change. Panels C and D
+redrew, and the guards did not move: 0.050 in to the paper edge, 0.301 in of gutter. The
+legend and its number table were refilled from the new summary sheet.
+
+**Inherited, not re-decided:** the green band breaks the "colour is semantic" rule, since
+green means Clinical text / EHR. The trends log records why the author accepted that. Panel
+C's modality-colour key stays off (`modality_key=False` by default), so the combined figure
+does not yet show the names for those hues on the same page. Turning it on is a separate
+decision, because it costs Panel C a 0.20 in strip.
+
 ## Open — the clinical-operations legend is stale against its own data
 
 Not this project's to fix, but it will bite whoever writes the merged legend from it.
