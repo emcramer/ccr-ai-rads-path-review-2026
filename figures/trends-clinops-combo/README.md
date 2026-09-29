@@ -6,14 +6,17 @@ float instead of two. The manuscript is capped at five figures and tables combin
 
 | Panel | Source project | Called there |
 |---|---|---|
-| **A** | `../trends-figure` | Panel A — modality combinations by theme |
-| **B** | `../trends-figure` | Panel B — theme volume over time |
-| **C** | `../clinical-operations` | Panel A — cumulative oncology AI authorizations |
-| **D** | `../clinical-operations` | Panel B — authorization pathway |
+| **A** | `../clinical-operations` | Panel A — cumulative oncology AI authorizations |
+| **B** | `../clinical-operations` | Panel B — authorization pathway |
+| **C** | `../trends-figure` | Panel A — modality combinations by theme |
+| **D** | `../trends-figure` | Panel B — theme volume over time |
 
-**Two panels changed letter.** Both source projects still build their own two-panel figures
-and their docs still say "Panel A" and "Panel B". The map above is printed at the top of
-every summary sheet for that reason.
+**Two panels changed letter — the trends pair, not the clinops pair.** Clinical operations
+reads first now and keeps its own native letters (A, B); trends reads second and does not
+(its own Panel A, Panel B become this figure's C, D). Both source projects still build their
+own two-panel figures and their docs still say "Panel A" and "Panel B". The map above is
+printed at the top of every summary sheet for that reason. See `docs/DECISIONS.md`, "The
+columns swap, clinops reads first", for why the columns are ordered this way.
 
 ## What this project contains
 
@@ -87,9 +90,10 @@ failure mode all three of these projects keep designing against.
   Currently 0.050 in of clearance, which is the panel letters at the top edge, exactly as in
   both source figures.
 - **`LabelOverflow` on a label across the column gutter** — `combined.plot.measure_gutter`,
-  new here. Trends Panel B labels its lines directly, in a gutter that grows sideways into
-  Panel C as series names get longer; that collision is near no paper edge, so the first
-  guard cannot see it and neither source suite can either. Currently 0.355 in.
+  new here. Clinops Panel A labels its nine devices in data coordinates, in a gutter that
+  grows sideways into Panel C as device names get longer; that collision is near no paper
+  edge, so the first guard cannot see it and neither source suite can either. Currently
+  0.301 in.
 
 ## Before calling a revision done
 

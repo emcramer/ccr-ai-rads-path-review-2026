@@ -65,10 +65,10 @@ DEFAULT_TRENDS_CONFIG: Path = TRENDS_ROOT / "config"
 #: without a map, four of the eight panel references in this repository point at
 #: the wrong picture.
 PANEL_SOURCES: tuple[tuple[str, str, str], ...] = (
-    ("A", "trends-figure", "Panel A — modality combinations by theme"),
-    ("B", "trends-figure", "Panel B — theme volume over time"),
-    ("C", "clinical-operations", "Panel A — cumulative oncology AI authorizations"),
-    ("D", "clinical-operations", "Panel B — authorization pathway"),
+    ("A", "clinical-operations", "Panel A — cumulative oncology AI authorizations"),
+    ("B", "clinical-operations", "Panel B — authorization pathway"),
+    ("C", "trends-figure", "Panel A — modality combinations by theme"),
+    ("D", "trends-figure", "Panel B — theme volume over time"),
 )
 
 
@@ -90,13 +90,22 @@ class Layout:
         suffix: Appended to :data:`OUTPUT_STEM`.
         figure_size: Canvas, in inches.
         panel_a_rect: Trends Panel A (the UpSet matrix), figure fractions.
-        panel_b_rect: Trends Panel B (the two stacked line plots).
+            Named for its source panel, not for the letter it prints under --
+            see :data:`PANEL_SOURCES` for that. Currently drawn under letter C.
+        panel_b_rect: Trends Panel B (the two stacked line plots). Currently
+            drawn under letter D.
         panel_c_rect: Clinical-operations Panel A (the cumulative log plot).
+            Currently drawn under letter A.
         panel_d_rect: Clinical-operations Panel B (the pathway bars).
-        panel_c_title_x: Panel C's title offset, in axes fractions.
-        panel_d_title_x: Panel D's title offset, in axes fractions.
-        letters: ``(letter, x, y)`` in figure fractions, one per panel.
-        panel_d_vertical: Draw Panel D as columns rather than rows.
+            Currently drawn under letter B.
+        panel_c_title_x: Clinical-operations Panel A's title offset, in axes
+            fractions -- named to match ``panel_c_rect``, not the letter.
+        panel_d_title_x: Clinical-operations Panel B's title offset, in axes
+            fractions -- named to match ``panel_d_rect``, not the letter.
+        letters: ``(letter, x, y)`` in figure fractions, one per panel. This
+            is the one place the printed letter is actually decided.
+        panel_d_vertical: Draw the clinical-operations pathway panel as
+            columns rather than rows.
         note: Why this canvas is the size it is.
     """
 
@@ -135,18 +144,28 @@ def _rect(
 # -- Wide: the two source figures side by side, at their native widths ---------
 #
 #   canvas    14.6 x 10.0 in
-#   Panel A   left 1.44 in, bottom 4.968 in, 5.895 x 4.922 in   (trends, native)
-#   Panel B   left 0.72 in, bottom 0.414 in, 5.295 x 4.184 in   (trends, native)
-#   Panel C   left 8.42 in, bottom 4.200 in, 4.850 x 5.200 in   (clinops, native width)
-#   Panel D   left 8.75 in, bottom 1.400 in, 5.200 x 1.900 in   (clinops, native width)
+#   Panel A   left 0.62 in, bottom 4.200 in, 4.850 x 5.200 in   (clinops, native width)
+#   Panel B   left 0.95 in, bottom 1.400 in, 5.200 x 1.900 in   (clinops, native width)
+#   Panel C   left 8.32 in, bottom 4.968 in, 5.895 x 4.922 in   (trends, native)
+#   Panel D   left 7.60 in, bottom 0.414 in, 5.295 x 4.184 in   (trends, native)
 #
 # EVERY WIDTH AND EVERY LEFT EDGE IS ITS SOURCE FIGURE'S OWN, in inches,
-# translated. The left column is ``trends.plot``'s 7.5 x 10.0 canvas at offset
-# (0, 0), rect for rect. The right column is ``clinops.plot.PORTRAIT``'s
-# geometry translated by 7.80 in horizontally, with only the two heights changed
-# -- see "The right column's heights" below. So no panel is rescaled
-# horizontally, no panel draws narrower than the figure it came from, and
-# neither sibling had to be touched.
+# translated. The left column is ``clinops.plot.PORTRAIT``'s geometry at offset
+# (0, 0), with only the two heights changed -- see "The left column's heights"
+# below. The right column is ``trends.plot``'s 7.5 x 10.0 canvas translated by
+# 6.88 in horizontally, rect for rect. So no panel is rescaled horizontally, no
+# panel draws narrower than the figure it came from, and neither sibling had to
+# be touched.
+#
+# The columns swapped sides on 2026-09-15: clinical operations now reads first
+# (A, B) and trends reads second (C, D). Nothing about either panel's own rect
+# changed -- same width, same height, same offset within its own block. What
+# moved is which project carries the horizontal translation: before, clinops
+# carried it (``_CLINOPS_DX = 7.80``); now trends does (``_TRENDS_DX = 6.88``),
+# and clinops sits at the untranslated origin instead. See "The 6.88 in column
+# offset" below for why that number is the earlier one's mirror image, and
+# ``docs/DECISIONS.md``, "The columns swap, clinops reads first", for why the
+# swap was made. Author's decision.
 #
 # Why the canvas is wide rather than a page. Stacked at native geometry the four
 # panels need 4.92 + 4.18 + 4.05 + 1.45 = 14.6 in of panel height against about
@@ -167,34 +186,39 @@ def _rect(
 # five-float limit counts items, not area, so a wide canvas costs nothing here
 # and no content is cut. See ``docs/DECISIONS.md``.
 #
-# The 7.80 in column offset. Trends Panel A's right edge is at 7.335 in and
-# Panel B's end-of-line labels reach about 7.50 in, so the clinops block starts
-# at 7.80 for a 0.30 in inter-column gutter, which :func:`measure_gutter`
-# measures on every build. The canvas width is then set from the right: the
-# furthest label is Panel C's "Detection and assessment (radiology)" at 14.38 in,
-# so 14.6 leaves about 0.2 in. A longer device or series label needs the canvas
-# widened, not the type shrunk.
+# The 6.88 in column offset. Clinops Panel A's furthest label -- "Detection and
+# assessment (radiology)" -- reaches about 6.58 in from the left column's own
+# offset of zero, so the trends block starts at 6.88 for a 0.30 in inter-column
+# gutter, which :func:`measure_gutter` measures on every build. The canvas
+# width is then set from the right: trends Panel B's end-of-line labels reach
+# about 7.50 in past the trends block's own left reference, landing at
+# 6.88 + 7.50 = 14.38 in, so 14.6 leaves about 0.2 in -- the same margin the
+# previous geometry left on this same edge, because the two columns simply
+# traded places and neither project's own reach changed. A longer device or
+# series label needs the canvas widened, not the type shrunk.
 #
-# The right column's heights. Clinops is an 8 in figure in a 10 in column, and
+# The left column's heights. Clinops is an 8 in figure in a 10 in column, and
 # at its native heights that surplus lands as a 2.4 in block of white below
-# Panel D -- the whole bottom-right corner of the figure empty. So the two right
-# panels grow into it instead: Panel C from 4.05 to 5.20 in and Panel D from 1.45
-# to 1.90 in, with Panel D moved down to close the gap. Only heights change.
-# Panel C's WIDTH is the invariant its own project tests, because its device
+# Panel B -- the whole bottom-left corner of the figure empty. So the two left
+# panels grow into it instead: Panel A from 4.05 to 5.20 in and Panel B from 1.45
+# to 1.90 in, with Panel B moved down to close the gap. Only heights change.
+# Panel A's WIDTH is the invariant its own project tests, because its device
 # labels are placed in data coordinates against fixed-width text; its height is
 # free, and giving it more of it spreads those nine labels further apart than the
-# source figure manages. Panel D's two bars simply get thicker.
+# source figure manages. Panel B's two bars simply get thicker.
 #
-# The cost, and it is a real one: letter D no longer sits on letter B's line.
+# The cost, and it is a real one: letter B does not sit on letter D's line.
 # ``clinops.plot.LANDSCAPE`` aligns its two letters and says why -- a reader
 # scans for the letters first. That argument is kept where it counts, at the top:
 # A and C are both at 9.95 in, which is the line a reader enters the figure on.
 # Below that the two columns hold different numbers of panels at different
-# heights, so B at 4.79 in and D at 3.66 in are staggered. Rendered both ways on
-# 2026-09-09; the staggered pair reads as two columns, and the aligned pair read
-# as an unfinished corner. Author's decision.
+# heights, so D at 4.79 in and B at 3.66 in are staggered. This is the same
+# vertical arrangement the previous geometry rendered and compared on
+# 2026-09-09 -- the staggered pair reads as two columns, the aligned pair reads
+# as an unfinished corner -- carried over unchanged because swapping the
+# columns' horizontal position gave no reason to revisit it.
 #
-# Panel D keeps the horizontal-bar form. ``clinops.plot.LANDSCAPE`` turns that
+# Panel B keeps the horizontal-bar form. ``clinops.plot.LANDSCAPE`` turns that
 # panel upright because it puts it in a 3.30 x 3.55 in slot where rows would
 # waste the height and crush radiology's thin segments. Here the slot is wide and
 # short, as in the portrait, so the portrait's own orientation is right.
@@ -204,41 +228,41 @@ def _rect(
 #   2026-09-09  right column grown into its slack; canvas 15.0 -> 14.6 in.
 #               Panel C 4.05 -> 5.20 in tall, Panel D 1.45 -> 1.90 in and moved
 #               down. Letters B and D no longer share a line.
+#   2026-09-15  columns swapped: clinical operations moved to the left column
+#               and became A, B; trends moved to the right column and became
+#               C, D. Every rect kept its own width, height, and internal
+#               offset -- only the horizontal translation moved, from clinops
+#               (7.80 in) to trends (6.88 in). Canvas size, all four panel
+#               dimensions, and the letters' y-coordinates are unchanged.
 _WIDE_CANVAS = (14.6, 10.0)
-_CLINOPS_DX = 7.80
+_TRENDS_DX = 6.88
 _PANEL_C_BOTTOM, _PANEL_C_HEIGHT = 4.20, 5.20
 _PANEL_D_BOTTOM, _PANEL_D_HEIGHT = 1.40, 1.90
 WIDE = Layout(
     name="wide",
     suffix="",
     figure_size=_WIDE_CANVAS,
-    panel_a_rect=_rect(1.440, 4.968, 5.895, 4.922, _WIDE_CANVAS),
-    panel_b_rect=_rect(0.720, 0.414, 5.295, 4.184, _WIDE_CANVAS),
-    panel_c_rect=_rect(
-        0.62 + _CLINOPS_DX, _PANEL_C_BOTTOM, 4.85, _PANEL_C_HEIGHT, _WIDE_CANVAS
-    ),
-    panel_d_rect=_rect(
-        0.95 + _CLINOPS_DX, _PANEL_D_BOTTOM, 5.20, _PANEL_D_HEIGHT, _WIDE_CANVAS
-    ),
+    panel_a_rect=_rect(1.440 + _TRENDS_DX, 4.968, 5.895, 4.922, _WIDE_CANVAS),
+    panel_b_rect=_rect(0.720 + _TRENDS_DX, 0.414, 5.295, 4.184, _WIDE_CANVAS),
+    panel_c_rect=_rect(0.62, _PANEL_C_BOTTOM, 4.85, _PANEL_C_HEIGHT, _WIDE_CANVAS),
+    panel_d_rect=_rect(0.95, _PANEL_D_BOTTOM, 5.20, _PANEL_D_HEIGHT, _WIDE_CANVAS),
     # The portrait's own title offsets, unchanged. They put each title 0.36 in
-    # right of its own block's left edge, and because the clinops block is
-    # translated horizontally by one vector and these depend only on the widths,
-    # which did not change, "0.36 in past the block edge" still resolves to 0.36
-    # in past the panel letter here. Recomputing them gives the same two numbers.
+    # right of its own block's left edge, and because these depend only on each
+    # block's own width, which did not change, "0.36 in past the block edge"
+    # still resolves to 0.36 in past the panel letter here regardless of which
+    # column the block sits in.
     panel_c_title_x=-(0.62 - 0.36) / 4.85,
     panel_d_title_x=-(0.95 - 0.36) / 5.20,
     # Letters sit 0.36 in above their own panel's top edge, which is where the
-    # source figures put them, except A and C: those are pinned to 9.95 in so
-    # they share the line a reader enters the figure on.
+    # source figures put them, except the top pair: those are pinned to 9.95 in
+    # so they share the line a reader enters the figure on. Every y-coordinate
+    # below is the same value the pre-swap geometry used -- only the letter (and
+    # so the x-coordinate, and so the project) attached to each position moved.
     letters=(
-        ("A", 0.090 / 14.6, 9.950 / 10.0),
-        ("B", 0.090 / 14.6, 4.790 / 10.0),
-        ("C", (0.084 + _CLINOPS_DX) / 14.6, 9.950 / 10.0),
-        (
-            "D",
-            (0.084 + _CLINOPS_DX) / 14.6,
-            (_PANEL_D_BOTTOM + _PANEL_D_HEIGHT + 0.36) / 10.0,
-        ),
+        ("A", 0.084 / 14.6, 9.950 / 10.0),
+        ("B", 0.084 / 14.6, (_PANEL_D_BOTTOM + _PANEL_D_HEIGHT + 0.36) / 10.0),
+        ("C", (0.090 + _TRENDS_DX) / 14.6, 9.950 / 10.0),
+        ("D", (0.090 + _TRENDS_DX) / 14.6, 4.790 / 10.0),
     ),
     note=(
         "The two source figures side by side, every panel at its native width. "
@@ -278,16 +302,19 @@ class BuildResult:
         summary: Path of the text summary of legend numbers.
         trends_data: The validated trends tables, as its own loader returned them.
         clinops_data: The validated clinical-operations tables, likewise.
-        tails: Panel A's per-theme account of what its cap hid.
-        series: What Panel B's two stacked plots drew.
-        cumulative: What Panel C drew.
-        pathway: What Panel D drew.
+        tails: The modality-combinations panel's (letter C) per-theme account
+            of what its cap hid.
+        series: What the theme-volume panel (letter D) drew.
+        cumulative: What the cumulative-authorizations panel (letter A) drew.
+        pathway: What the authorization-pathway panel (letter B) drew.
         margin_in: Least clearance between any label and the paper edge, in
             inches, measured on the rendered canvas.
         gutter_in: Least clearance between any left-column label and the right
             column's left edge, in inches.
-        top_n: The cap that was applied to Panel A.
-        scale: The Panel A bar scale that was drawn.
+        top_n: The cap that was applied to the modality-combinations panel
+            (letter C).
+        scale: The bar scale drawn in the modality-combinations panel
+            (letter C).
         layout: The geometry that was used.
     """
 
@@ -346,9 +373,10 @@ def measure_gutter(figure: Figure, boundary_in: float) -> tuple[float, list[tupl
     ``clinops.plot.measure_margin`` measures every label against the paper edge,
     which catches a label that runs off the page but says nothing about one that
     runs into the panel beside it. On a two-column canvas that is the more likely
-    failure: trends Panel B labels its lines directly, in a gutter whose width
-    depends on how long the series names happen to be, and a longer name grows
-    that gutter toward Panel C rather than toward the paper edge.
+    failure: clinops Panel A places its nine device labels in data coordinates,
+    and how far they reach depends on how long the device names happen to be, so
+    a longer name grows that reach toward Panel C rather than toward the paper
+    edge.
 
     Args:
         figure: A figure that has already been drawn once, so the renderer knows
@@ -403,11 +431,15 @@ def build_figure(
         trends_data: Validated trends tables.
         clinops_data: Validated clinical-operations tables.
         layout: Where the panels go.
-        top_n: Combinations drawn per theme in Panel A.
-        scale: Panel A bar scale, ``"count"`` or ``"share"``.
+        top_n: Combinations drawn per theme in the modality-combinations panel
+            (letter C).
+        scale: Bar scale for the modality-combinations panel (letter C),
+            ``"count"`` or ``"share"``.
 
     Returns:
-        The figure and the four panel records, in letter order.
+        The figure and the four panel records, in the order they are drawn:
+        trends's two panels (this figure's C, D) then clinops's two (this
+        figure's A, B).
     """
     figure = plt.figure(figsize=layout.figure_size)
     tails = trends_a.draw(
@@ -481,9 +513,9 @@ def summary_text(
         f"{layout.figure_size[0]:g} x {layout.figure_size[1]:g} in",
         "",
         "PANEL LETTERS. Two of these panels changed letter when the figures were",
-        "merged. The source projects still build their own two-panel figures and",
-        "their docs still say Panel A and Panel B, so read this map before quoting",
-        "anything out of them:",
+        "merged; the other two kept their source letter. The source projects still",
+        "build their own two-panel figures and their docs still say Panel A and",
+        "Panel B, so read this map before quoting anything out of them:",
         "",
         f"  {'here':<6}{'source project':<24}{'called there'}",
     ]
@@ -491,37 +523,37 @@ def summary_text(
         lines.append(f"  {letter:<6}{project:<24}{source_name}")
     lines += [
         "",
-        f"  A, B drawn from : {trends_data.source}",
-        f"  C, D drawn from : {clinops_data.source}",
+        f"  A, B drawn from : {clinops_data.source}",
+        f"  C, D drawn from : {trends_data.source}",
         "",
         "THE FOUR PANELS CARRY THREE DIFFERENT POPULATIONS, and no number from one",
         "may be quoted against another:",
         "",
-        "  A     primary research only, papers",
-        "  B     all article types including reviews and perspectives, papers",
-        "  C, D  FDA authorizations — devices, not papers, and a floor, not an estimate",
+        "  A, B  FDA authorizations — devices, not papers, and a floor, not an estimate",
+        "  C     primary research only, papers",
+        "  D     all article types including reviews and perspectives, papers",
         "",
         "Each source project already warned about the two denominators inside it.",
-        "Merging makes that warning load-bearing: A and B differ in population, and",
-        "C and D are not papers at all.",
+        "Merging makes that warning load-bearing: C and D differ in population, and",
+        "A and B are not papers at all.",
         "",
         f"Least clearance between any label and the paper edge : {margin_in:.3f} in",
         f"Least clearance between a left-column label and the",
         f"right column's left edge                             : {gutter_in:.3f} in",
         "",
         "=" * 74,
-        "PANELS A AND B — from ../trends-figure, verbatim from trends.plot.summary_text",
-        "Its 'Panel A' is this figure's A; its 'Panel B' is this figure's B.",
-        "=" * 74,
-        "",
-        trends_plot.summary_text(trends_data, tails, top_n, tag, scale, series),
-        "=" * 74,
-        "PANELS C AND D — from ../clinical-operations, verbatim from",
-        "clinops.plot.summary_text. Its 'Panel A' is this figure's C; its 'Panel B'",
-        "is this figure's D. Its clearance line is measured on THIS canvas.",
+        "PANELS A AND B — from ../clinical-operations, verbatim from",
+        "clinops.plot.summary_text. Its own panel letters are unchanged here:",
+        "its 'Panel A' is this figure's A; its 'Panel B' is this figure's B.",
         "=" * 74,
         "",
         clinops_plot.summary_text(clinops_data, cumulative, pathway, tag, margin_in, layout),
+        "=" * 74,
+        "PANELS C AND D — from ../trends-figure, verbatim from trends.plot.summary_text.",
+        "Its 'Panel A' is this figure's C; its 'Panel B' is this figure's D.",
+        "=" * 74,
+        "",
+        trends_plot.summary_text(trends_data, tails, top_n, tag, scale, series),
     ]
     return "\n".join(lines)
 
@@ -547,8 +579,10 @@ def build(
         tag: Optional suffix, so a draft built from stand-in fixtures cannot be
             mistaken for one built from the real tables.
         layout: Where the panels go.
-        top_n: Combinations drawn per theme in Panel A.
-        scale: Panel A bar scale, ``"count"`` or ``"share"``.
+        top_n: Combinations drawn per theme in the modality-combinations panel
+            (letter C).
+        scale: Bar scale for the modality-combinations panel (letter C),
+            ``"count"`` or ``"share"``.
         stale_ok: Draw even if the trends tables predate a configuration change.
 
     Returns:
@@ -575,7 +609,13 @@ def build(
     if tag:
         stem = f"{stem}_{tag}"
 
-    boundary_in = layout.panel_c_rect[0] * layout.figure_size[0] - 0.62
+    # The right column is now trends (panel_a_rect/panel_b_rect, this figure's
+    # C/D). Trends's own Panel B sits further left within its own block
+    # (0.72 in) than trends's own Panel A (1.44 in), so it is that 0.72 in
+    # offset which must be subtracted back out to recover the column boundary
+    # -- the same relationship the pre-swap geometry expressed with clinops's
+    # panel_c_rect and its 0.62 in offset.
+    boundary_in = layout.panel_b_rect[0] * layout.figure_size[0] - 0.72
 
     with plt.rc_context(style.rc_params()):
         figure, tails, series, cumulative, pathway = build_figure(
@@ -687,14 +727,18 @@ def main(argv: list[str] | None = None) -> int:
         "--top-n",
         type=int,
         default=trends_a.DEFAULT_TOP_N,
-        help=f"modality combinations drawn per theme in Panel A (default {trends_a.DEFAULT_TOP_N})",
+        help=(
+            "modality combinations drawn per theme in the modality-combinations "
+            f"panel, this figure's letter C (default {trends_a.DEFAULT_TOP_N})"
+        ),
     )
     parser.add_argument(
         "--panel-a-scale",
         choices=trends_a.BAR_SCALES,
         default=trends_a.DEFAULT_BAR_SCALE,
         help=(
-            "Panel A bar scale, passed straight through to the trends panel "
+            "bar scale for the modality-combinations panel, this figure's "
+            f"letter C, passed straight through to the trends panel "
             f"(default {trends_a.DEFAULT_BAR_SCALE})"
         ),
     )

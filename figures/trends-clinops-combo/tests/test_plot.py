@@ -111,7 +111,8 @@ def test_cli_runs(trends_dir: Path, clinops_dir: Path, tmp_path: Path):
 
 
 def test_a_bad_cap_is_refused(trends_dir: Path, clinops_dir: Path, tmp_path: Path):
-    """The Panel A cap is passed through, so its validation must be too."""
+    """The modality-combinations panel's (letter C) cap is passed through, so
+    its validation must be too."""
     with pytest.raises(ValueError, match="top_n"):
         plot.build(tmp_path, trends_input=trends_dir, clinops_input=clinops_dir, top_n=0)
 
@@ -132,9 +133,11 @@ def test_a_malformed_table_stops_the_build(clinops_dir: Path, tmp_path: Path):
 def test_all_four_panels_are_drawn(drawn):
     """Four panels means four sets of axes, not three and an empty rectangle.
 
-    Panel A draws a matrix and a bar axes per theme block, Panel B two stacked
-    plots, and Panels C and D one each, so the count is a floor rather than an
-    equality: what matters is that every panel's rect got axes in it.
+    ``panel_a_rect`` (letter C) draws a matrix and a bar axes per theme block,
+    ``panel_b_rect`` (letter D) two stacked plots, and ``panel_c_rect``/
+    ``panel_d_rect`` (letters A and B) one each, so the count is a floor
+    rather than an equality: what matters is that every panel's rect got axes
+    in it.
     """
     assert len(drawn.axes) >= 4
     for name in ("panel_a_rect", "panel_b_rect", "panel_c_rect", "panel_d_rect"):
@@ -214,13 +217,14 @@ def test_no_label_runs_off_the_canvas(drawn):
 
 
 def test_no_left_column_label_crosses_the_gutter(drawn):
-    """Trends Panel B labels its lines directly, and those labels point at Panel C.
+    """Clinops Panel A labels its nine devices in data coordinates, and those
+    labels point at Panel C.
 
     This is the failure a two-column canvas invites and that neither source suite
-    can see: a longer series name grows that gutter sideways into the next panel,
+    can see: a longer device name grows that reach sideways into the next panel,
     where it renders on top of it and nothing complains.
     """
-    boundary = plot.WIDE.panel_c_rect[0] * plot.WIDE.figure_size[0] - 0.62
+    boundary = plot.WIDE.panel_b_rect[0] * plot.WIDE.figure_size[0] - 0.72
     clearance, crossings = plot.measure_gutter(drawn, boundary)
     assert not crossings, crossings[:5]
     assert clearance > 0.1, f"only {clearance:.3f} in of gutter left"
@@ -239,21 +243,25 @@ def test_panel_c_keeps_its_native_plot_width():
 
 
 def test_panel_d_keeps_its_native_bar_width():
-    """Panel D's rect width is the portrait's, so its 'n = ...' totals land where they fit."""
+    """``panel_d_rect`` (clinops's own Panel B, this figure's letter B) keeps the
+    portrait's width, so its 'n = ...' totals land where they fit."""
     width_in = plot.WIDE.panel_d_rect[2] * plot.WIDE.figure_size[0]
     assert width_in == pytest.approx(5.20, abs=1e-6)
 
 
-def test_the_left_column_is_the_trends_figure_untouched():
-    """Panels A and B are trends.plot's own rects, in inches, at offset zero.
+def test_the_right_column_is_the_trends_figure_translated():
+    """Panels C and D are trends.plot's own rects, translated by ``_TRENDS_DX``.
 
-    If the trends figure moves its geometry, this figure should move with it
-    rather than quietly keep drawing the old arrangement.
+    If the trends figure moves its own geometry, this figure should move with
+    it rather than quietly keep drawing the old arrangement. Only the left
+    edge carries the translation; bottom, width, and height must match
+    exactly.
     """
     from trends import plot as trends_plot
 
     canvas = plot.WIDE.figure_size
     trends_canvas = trends_plot.FIGURE_SIZE
+    dx_in = plot._TRENDS_DX
     for ours, theirs in (
         (plot.WIDE.panel_a_rect, trends_plot._PANEL_A_RECT),
         (plot.WIDE.panel_b_rect, trends_plot._PANEL_B_RECT),
@@ -261,6 +269,8 @@ def test_the_left_column_is_the_trends_figure_untouched():
         for index, axis in enumerate((0, 1, 0, 1)):
             here = ours[index] * canvas[axis]
             there = theirs[index] * trends_canvas[axis]
+            if index == 0:
+                there += dx_in
             assert here == pytest.approx(there, abs=0.002), (
                 f"component {index}: {here:.3f} in here against {there:.3f} in "
                 "in trends.plot -- the sibling's geometry moved"

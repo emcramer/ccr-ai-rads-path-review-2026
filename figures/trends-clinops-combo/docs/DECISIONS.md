@@ -135,6 +135,43 @@ The header adds two things the siblings cannot write on their own:
    putting papers and devices under one figure number makes that warning load-bearing,
    because a single figure number is an invitation to cross-quote.
 
+## 2026-09-15 — The columns swap, clinops reads first
+
+Author's request: the clinical-operations panels should read first (A, B) and the trends
+panels second (C, D) — the reverse of the original assignment, where trends was the left
+column (A, B) and clinops the right (C, D).
+
+**Adopted: swap which column each project occupies; touch nothing else.** Every rect kept
+its own width, height, and offset within its own block — the only thing that moved is which
+project carries the horizontal translation. Before, clinops carried it
+(`_CLINOPS_DX = 7.80`, clinops translated right, trends untranslated). Now trends carries it
+(`_TRENDS_DX = 6.88`, trends translated right, clinops untranslated). The new offset is the
+old one's mirror image: clinops's own furthest label reaches about 6.58 in from its own left
+edge, so the trends block starts 0.30 in past that, at 6.88 — the same 0.30 in gutter the
+original geometry held on the same edge, in the same direction. The canvas did not need to
+widen: trends's own furthest reach (about 7.50 in past its own left reference) lands at
+6.88 + 7.50 = 14.38 in, the same distance from the canvas edge (0.2 in) that clinops's reach
+used to leave. Rebuilt against the real tables: 0.050 in of margin to the paper edge (was
+0.050 in) and 0.301 in of gutter (was 0.355 in) — both comfortably inside the guards in
+`combined.plot.build`.
+
+**A side effect, not chosen deliberately: two panels changed which letter they carry
+relative to the source projects, and it is no longer the two that changed before.** Clinops's
+own Panel A and Panel B now match this figure's A and B exactly — no translation needed in
+the legend or the summary sheet for that pair anymore. Trends's own Panel A and Panel B are
+now this figure's C and D, where before they were this figure's A and B. `PANEL_SOURCES`,
+the summary sheet, `docs/figure-legend.md`, and the project `README.md` were all updated to
+match; nothing downstream referenced the old letters yet (no `.tex` file cites
+`fig:landscape` as of this date), so there was no manuscript cross-reference to chase down
+this time. The next person to wire this figure into `main.tex` should still read
+`docs/figure-legend.md`'s cross-reference note before assuming which panels go with which
+manuscript section.
+
+**Left untouched:** the vertical arrangement (which panel sits on top within its own
+column, and the B/D staggered-letter decision from 2026-09-09) is orthogonal to which column
+is on which side, so it was not revisited. `panel_c_title_x`/`panel_d_title_x` are fractions
+of each block's own width and needed no change either.
+
 ## Open — the clinical-operations legend is stale against its own data
 
 Not this project's to fix, but it will bite whoever writes the merged legend from it.
