@@ -540,33 +540,57 @@ PARTIAL_BAND: Final[str] = "#E9E9E9"  # shading over the partial final year
 # the 12 pt matrix row pitch, and the 5.0 pt bar-value floor are all pinned by
 # ``tests/test_plot.py``.
 #
-# So the guide's *hierarchy and proportions* are preserved and its absolute
-# numbers are not. Sizes below are anchored on the tested floors at the bottom
-# of the scale and stepped upward by the guide's own ratios:
+# So the guide's *hierarchy and proportions* were preserved and its absolute
+# numbers were not, for as long as the hierarchy was the governing rule. On
+# 2026-09-29 the author overrode it with a hard floor instead: "the smallest
+# the text should be 9 pts," for this figure, clinical-operations, and the
+# combined four-panel figure in ../trends-clinops-combo, which all draw from
+# these constants. Applied literally: every size that sat below 9 pt was
+# raised to exactly 9. Two were already there or above it and did not move --
+# FS_THEME_TITLE was already 9.0, and FS_PANEL_LETTER at 13.2 was already the
+# comfortably-largest type the old hierarchy asked for, so it stayed rather
+# than being pushed further out by the same multiplier the smallest size
+# needed. The result is a two-tier scheme, 9 pt for everything but the panel
+# letter, rather than the five-step ladder the ratios below describe -- the
+# ladder is kept as a record of where these sizes came from originally, not as
+# the current rule:
 #
-#     small functional label   5.8 pt   anchor (the guide's 10-11 unit row)
-#     axis title               7.5 pt   1.29x anchor (guide 13/10.5 = 1.24x)
-#     section subtitle         8.6 pt   1.15x axis title (guide 15/13 = 1.15x)
-#     panel letter            12.6 pt   1.47x subtitle (guide 22/15 = 1.47x)
+#     small functional label   6.1 pt   anchor (the guide's 10-11 unit row)
+#     axis title               7.9 pt   1.30x anchor (guide 13/10.5 = 1.24x)
+#     section subtitle         9.0 pt   1.14x axis title (guide 15/13 = 1.15x)
+#     panel letter            13.2 pt   1.47x subtitle (guide 22/15 = 1.47x)
 #
 # The panel letter is comfortably the largest type on the page, which is what
 # the hierarchy is for. The guide's 18-unit "panel title" row has no counterpart
 # here: this figure's panels carry a letter and no title.
+#
+# Raising FS_TICK and FS_AXIS_LABEL to 9 broke two physical floors that the
+# previous, smaller sizes cleared: the matrix row pitch (needs >= 1.7x FS_TICK
+# against a row count and panel height that do not move on their own) and the
+# row-label gutter (needs to fit the longest modality label plus its pad).
+# Both are geometry, not type, so the fix is in ``trends.plot``: Panel A's own
+# rect and the whole canvas grew to match, see ``FIGURE_SIZE`` there and
+# ``docs/DECISIONS.md``, "The 9 pt floor". Measured against the real labels and
+# the real row count, not estimated. This is the second such bump; the first
+# was a 5% pass on the same date that this one immediately superseded, kept
+# below as a record of the ceiling that made a flat multiplier insufficient.
 # --------------------------------------------------------------------------
 
-FS_PANEL_LETTER: Final[float] = 12.6
-FS_THEME_TITLE: Final[float] = 8.6
-FS_AXIS_LABEL: Final[float] = 7.5
-# 7.5, not the 7.0 this figure carried under DejaVu Sans. IBM Plex Sans is the
-# narrower face -- "Genomics / Transcriptomics" measures 1.29 in against DejaVu's
-# 1.38 in at 7 pt -- so the row-label gutter gained room that the switch of face
-# paid for. Spending it on the labels rather than banking it: at 7.5 the longest
-# label needs 1.42 in of the 1.44 in gutter, which the gutter test still passes,
-# and the matrix row pitch of 13.2 pt still clears its 1.7x floor.
-FS_TICK: Final[float] = 7.5
-FS_BAR_VALUE: Final[float] = 5.5
-FS_NOTE: Final[float] = 5.8
-FS_SERIES_LABEL: Final[float] = 7.0
+FS_PANEL_LETTER: Final[float] = 13.2
+FS_THEME_TITLE: Final[float] = 9.0
+FS_AXIS_LABEL: Final[float] = 9.0
+FS_TICK: Final[float] = 9.0
+# 9.0, the floor itself. At 9 pt the longest modality label, "Genomics /
+# Transcriptomics", measures 1.617 in against a 2.5 pt pad, so the row-label
+# gutter widened to 1.68 in (``trends.plot._PANEL_A_RECT``) to hold it, up from
+# 1.44 in. The matrix row pitch needs 1.7 * 9 = 15.3 pt against a fixed
+# fourteen rows; Panel A's own rect grew from 4.922 to 5.54 in of height to
+# supply it. Both numbers are in ``trends.plot``'s geometry comment, not
+# repeated here, because they are inches, not points, and belong with the rect
+# that carries them.
+FS_BAR_VALUE: Final[float] = 9.0
+FS_NOTE: Final[float] = 9.0
+FS_SERIES_LABEL: Final[float] = 9.0
 
 
 def rc_params() -> dict:
