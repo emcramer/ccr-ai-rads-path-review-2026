@@ -157,10 +157,26 @@ def prepare() -> None:
 # Panel F lists the eight pathology devices one per row, which needs more height than
 # the three class bars it replaced. The extra height is added below row 3, so rows 1
 # and 2 and panel E keep their size and only move up.
-EXTRA_BOTTOM = 0.60
-CANVAS = (15.60, 17.10 + EXTRA_BOTTOM)
+EXTRA_BOTTOM = 0.20
+# Every panel title sits on the line of its panel letter. Panels A and C had no title of
+# their own (A's theme headers and C's "partial" note reach the top of their rows), so
+# rows 1 and 2 get this much extra height above their plots, which keep their size.
+ROOM_A, ROOM_C = 0.40, 0.25
+CANVAS = (15.60, 17.10 + EXTRA_BOTTOM + ROOM_A + ROOM_C)
 COL2 = 7.70                       # left edge of the right-hand column
-ROW_TOP = tuple(t + EXTRA_BOTTOM for t in (17.02, 10.80, 5.50))   # y of the panel letters
+ROW_TOP = (17.02 + EXTRA_BOTTOM + ROOM_A + ROOM_C,   # y of the panel letters in rows 1-3
+           10.80 + EXTRA_BOTTOM + ROOM_C,
+           5.50 + EXTRA_BOTTOM)
+TITLE_DY = 0.04                   # panel title top, below the panel letter's top
+TITLE_X = (0.36, COL2 + 0.36)     # left and right columns
+PANEL_TITLES = {
+    "A": "Data modalities combined in primary AI research, by theme",
+    "B": "Breakdown of primary research papers proposing DTs across NASEM criteria",
+    "C": "Papers per year by AI research theme, all article types",
+    "D": "Article types within each AI research theme",
+    "E": "Cumulative FDA authorizations of cancer-directed AI devices",
+    "F": "Authorization pathway by device function",
+}
 
 FUNCTION_ROWS = [  # (key prefix in config/device_function_rows.csv, field, label)
     ("R1", "radiology", "Detection and\ndiagnosis aids"),
@@ -228,11 +244,11 @@ def draw_digital_twins(fig, top: float) -> None:
     el = pd.read_csv(OUT / "dt_elements.csv")
     w, h = CANVAS
     x0 = COL2 + 0.36
-    _title(fig, x0, top, "Digital Twins Meeting the National Academies Definition")
+    _title(fig, x0, top, PANEL_TITLES["B"])
     n = int(el["of"].iloc[0])
-    fig.text(x0 / w, (top - 0.48) / h, f"Elements demonstrated ({n} twins using imaging data)",
-             fontsize=style.FS_SERIES_LABEL, color=style.SUBTLE, va="top", ha="left")
-    ax2 = fig.add_axes([x0 / w, (top - 3.60) / h, (w - 0.35 - x0) / w, 2.80 / h])
+    # The bars start just under the title; the "Elements demonstrated (n twins ...)"
+    # subtitle was removed at the author's request, and each bar still prints "k of n".
+    ax2 = fig.add_axes([x0 / w, (top - 3.25) / h, (w - 0.35 - x0) / w, 2.80 / h])
     _labelled_bars(ax2, el.label, el.n_papers, n, [f"{v} of {n}" for v in el.n_papers])
 
 
@@ -241,7 +257,7 @@ def draw_article_types(fig, top: float) -> None:
     t = pd.read_csv(OUT / "article_types.csv")
     w, h = CANVAS
     x0 = COL2 + 0.36
-    _title(fig, x0, top, "Article Types by Theme")
+    _title(fig, x0, top, PANEL_TITLES["D"])
     left, width = x0 + 1.60, 4.30
     ax = fig.add_axes([left / w, (top - 3.30) / h, width / w, 2.50 / h])
     themes = list(style.THEME_ORDER)
@@ -325,7 +341,7 @@ def draw_pathway(fig, top: float) -> None:
 
     w, h = CANVAS
     x0 = COL2 + 0.36
-    _title(fig, x0, top, "Authorization Pathway by Device Function")
+    _title(fig, x0, top, PANEL_TITLES["F"])
     left, width = x0 + 2.25, 3.95
     deep_path = clinops_style.DOMAIN_COLORS_DEEP["pathology"]
     fill_path = clinops_style.DOMAIN_COLORS["pathology"]
@@ -477,16 +493,19 @@ def build(*, prepare_tables: bool = False) -> Path:
     FIG.mkdir(exist_ok=True)
     with plt.rc_context(style.rc_params()):
         fig = plt.figure(figsize=CANVAS)
-        trends_a.draw(fig, trends_data.combinations, _r(1.780, ROW_TOP[0] - 0.06 - 5.54, 5.795, 5.54),
+        trends_a.draw(fig, trends_data.combinations, _r(1.780, ROW_TOP[0] - 0.06 - ROOM_A - 5.54, 5.795, 5.54),
                       top_n=trends_a.DEFAULT_TOP_N, scale=trends_a.DEFAULT_BAR_SCALE)             # A
-        draw_digital_twins(fig, ROW_TOP[0] - 0.75)                                                # B
+        draw_digital_twins(fig, ROW_TOP[0] - TITLE_DY)                                                # B
         style.THEME_LABELS["digital_twins"] = "Digital twins"
-        trends_b.draw(fig, trends_data.theme_years, _r(0.720, ROW_TOP[1] - 0.45 - 4.184, 5.295, 4.184))  # C
-        draw_article_types(fig, ROW_TOP[1] - 0.55)                                                # D
-        clinops_a.draw(fig, clinops_data.cumulative, clinops_data.authorizations,
-                       _r(0.62, 0.75 + EXTRA_BOTTOM, 4.85, 3.95), partial_year=clinops_plot.partial_year(clinops_data),
+        trends_b.draw(fig, trends_data.theme_years, _r(0.720, ROW_TOP[1] - 0.45 - ROOM_C - 4.184, 5.295, 4.184))  # C
+        draw_article_types(fig, ROW_TOP[1] - TITLE_DY)                                                # D
+        panel_e = clinops_a.draw(fig, clinops_data.cumulative, clinops_data.authorizations,
+                       _r(0.62, 0.75 + EXTRA_BOTTOM, 4.85, 4.35), partial_year=clinops_plot.partial_year(clinops_data),
                        title_x=-(0.62 - 0.36) / 4.85)                                             # E
-        draw_pathway(fig, ROW_TOP[2] - 0.45)                                                      # F
+        panel_e.ax.set_title("", loc="left")   # replaced by the figure-level title below
+        draw_pathway(fig, ROW_TOP[2] - TITLE_DY)                                                      # F
+        for i, letter in enumerate("ACE"):   # B, D and F title themselves
+            _title(fig, TITLE_X[0], ROW_TOP[i] - TITLE_DY, PANEL_TITLES[letter])
         for i, letter in enumerate("ABCDEF"):
             fig.text((0.09 if i % 2 == 0 else COL2 + 0.09) / w, ROW_TOP[i // 2] / h, letter,
                      fontsize=style.FS_PANEL_LETTER, fontfamily="serif", fontweight="bold",
