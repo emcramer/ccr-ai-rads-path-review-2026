@@ -188,14 +188,102 @@ C's modality-colour key stays off (`modality_key=False` by default), so the comb
 does not yet show the names for those hues on the same page. Turning it on is a separate
 decision, because it costs Panel C a 0.20 in strip.
 
-## Open — the clinical-operations legend is stale against its own data
+## 2026-09-29 — Type bumped 5%, decided and logged in `../trends-figure`
 
-Not this project's to fix, but it will bite whoever writes the merged legend from it.
-`../clinical-operations/docs/figure-legend.md` says 145 radiology and 9 pathology devices, a
-16-fold gap, a 3/3/3 pathology split, and a 30 March 2026 snapshot. The current tables say
-**193 and 8**, **24-fold**, **2/3/3**, and 27 March 2026, and the two radiology categories
-have been renamed to "Detection and assessment" and "Treatment planning". Its own README
-quotes the old numbers too.
+Author's request: "increase the font size a little bit across the board" for this figure.
+Every `FS_*` constant this figure draws with — the panel letters included — comes from
+`trends.plotting.style`, imported by every one of the four panel-drawing functions this
+project calls; nothing here defines its own size. So the edit, and the reasoning for why 5%
+and not more, live in `../trends-figure/docs/DECISIONS.md`, "A uniform 5% type bump". Not
+duplicated here. `../clinical-operations/docs/DECISIONS.md` carries the same
+one-line pointer, for the same reason.
 
-`docs/figure-legend.md` here is refilled from the current summary and flags the discrepancy
-at the top. The source project needs the same treatment on its own account.
+**What moved here that did not move in either sibling: the margin to the paper edge.**
+0.050 in before, 0.028 in after — comfortably positive and every test still passes
+(`test_no_label_runs_off_the_canvas` requires only `margin_in > 0`), but a real drop, and
+this figure's own guard reacts to it while neither sibling's does. The reason is specific to
+this canvas: the top pair of panel letters is pinned to a shared line at 9.95 in, 0.05 in
+below the 10.0 in top edge (`WIDE.letters`, and the "right column grows into its slack"
+decision above, which chose that pin so A and C -- now A and C by letter, not by which
+project draws them -- share the line a reader enters the figure on). A taller letter glyph
+eats directly into that fixed 0.05 in, where in each sibling's own build the letters sit with
+more headroom to spare. The gutter guard did not move (0.301 in, unchanged) because it
+measures horizontal reach, not the vertical space the letters spend.
+
+**Not treated as a reason to re-open the pin.** 0.028 in is about 0.7 mm at 300 dpi, still a
+real margin and still checked on every build; moving the pin is exactly the kind of geometry
+change "a little bit" of type was not asking for, and the DECISIONS entry above already
+argued at length for why A and C share that line. If a later type increase pushes this to
+zero, that argument is the one to revisit, not this one. Rebuilt against the real tables:
+0.028 in to the paper edge, 0.301 in of gutter.
+
+## 2026-09-29 — The 9 pt floor supersedes the 5% bump; the pin is reopened
+
+The entry above predicted this: "if a later type increase pushes this to zero, that argument
+is the one to revisit." Same day, the author pushed further: "I still think the text needs to
+be bigger... the smallest the text should be 9 pts." Decided and logged in
+`../trends-figure/docs/DECISIONS.md`, "A uniform 5% type bump" (superseded) and "The 9 pt
+floor" -- this entry covers only what changed in *this* project's own geometry as a
+consequence, which is more than the font-size entries alone.
+
+**What the 5% bump could get away with, the 9 pt floor could not: geometry that moves.**
+`FS_TICK` and `FS_AXIS_LABEL` going from 7.9 to 9 pt broke trends's own row-pitch and
+row-label-gutter floors outright, not narrowly, so trends's own canvas grew -- 7.5 x 10.0 to
+7.83 x 10.72 in -- to carry it. Because Panel C and Panel D are trends's own rects embedded at
+native size, this canvas's own height is not independent of that choice: it must equal
+trends's exactly, or the same fraction values resolve to the wrong number of inches here and
+Panel C's row pitch silently stops being the value trends's own suite measured. See
+`combined.plot`'s "Canvas height is pinned to trends" comment, and
+`tests/test_plot.py::test_the_canvas_height_matches_trends_exactly`, added for exactly this,
+since nothing caught it before.
+
+**The pin from the previous entry is gone, not adjusted.** "A and C share a line at 9.95 in"
+was this project's own independently-chosen number, picked when the two source canvases
+happened to both be 10.0 in tall. Now that this canvas's height is *derived* from trends's
+rather than chosen, inventing a fresh pinned value would only recreate the coincidence that
+just broke. Instead both top letters reuse trends's own native top-letter fraction (0.995,
+landing at 10.666 in on the new 10.72 in canvas) directly -- one fewer number for this project
+to own, and one that trends's own 442-test suite already keeps honest.
+
+**A second, unrelated collision, found only by drawing the real tables.** Widening trends's
+canvas for Panel A did not by itself fix everything: trends Panel B's lower plot draws a
+"-10" y-axis tick (axis padding below zero) that, at 9 pt, landed 0.018 in from this combined
+canvas's bottom edge -- comfortably inside trends's own fixture-based test suite, which never
+exercises a y-range reaching that tick, but present in the real current tables this figure
+actually draws from. Fixed in `../trends-figure` by moving Panel B's bottom up 0.10 in (and
+growing trends's own canvas to match, preserving Panel A's top margin and the A/B gap
+unchanged); see that project's DECISIONS log, "Panel B's bottom margin." Recorded here because
+it is exactly the class of failure this project's own module docstring warns about: "what no
+other suite can see" on a canvas nobody else draws.
+
+**Column width re-measured, not re-derived by formula.** `_TRENDS_DX` moved from 6.88 to
+7.40 in. This is not the previous number scaled by the same factor as the type: clinops's own
+reach at the new, bigger `FS_SERIES_LABEL` was measured directly against the real device
+labels (about 7.05 in, up from 6.58), and the combined canvas width is that plus trends's own
+now-larger canvas width, not a formula applied to the old numbers. Guessing a scale factor
+here first cost a wasted iteration -- an initial guess of `_TRENDS_DX = 8.20` passed every
+test but left 1.15 in of unused gutter, more than three times the project's usual ~0.3-0.35 in
+target; measuring the real reach and recomputing from it landed on 7.40.
+
+Rebuilt against the real tables: 0.054 in to the paper edge (was 0.028 in -- healthier than
+before the 5% bump, not just recovered), 0.352 in of gutter (was 0.301 in).
+
+## Resolved (was Open) — the clinical-operations legend was stale against its own data
+
+Not this project's to fix, but it would have bitten whoever wrote the merged legend from it.
+`../clinical-operations/docs/figure-legend.md` used to say 145 radiology and 9 pathology
+devices, a 16-fold gap, a 3/3/3 pathology split, and a 30 March 2026 snapshot. The current
+tables said **193 and 8**, **24-fold**, **2/3/3**, and 27 March 2026, and the two radiology
+categories had been renamed to "Detection and assessment" and "Treatment planning". Its own
+README quoted the old numbers too.
+
+`docs/figure-legend.md` here was refilled from the current summary and flagged the
+discrepancy at the top.
+
+**2026-09-29 — checked again, no longer true.** `../clinical-operations/docs/figure-legend.md`
+and its README now both read 193/8, 24-fold, 13-fold, and 2/3/3, matching the current tables
+exactly -- the source project's own fix, done on its own account as this entry asked for,
+sometime between when it was written and this date. The "read this before quoting anything"
+warning in `docs/figure-legend.md` here and the parallel note in `README.md` are stale in the
+other direction now (they still warn about a discrepancy that is gone) and were corrected in
+the same pass that found this.

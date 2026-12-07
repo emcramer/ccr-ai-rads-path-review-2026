@@ -1,6 +1,6 @@
 Combined figure — numbers for the legend
 tag              : (none)
-layout           : wide, 14.6 x 10 in
+layout           : wide, 15.23 x 10.72 in
 
 PANEL LETTERS. Two of these panels changed letter when the figures were
 merged; the other two kept their source letter. The source projects still
@@ -27,9 +27,9 @@ Each source project already warned about the two denominators inside it.
 Merging makes that warning load-bearing: C and D differ in population, and
 A and B are not papers at all.
 
-Least clearance between any label and the paper edge : 0.050 in
+Least clearance between any label and the paper edge : 0.051 in
 Least clearance between a left-column label and the
-right column's left edge                             : 0.301 in
+right column's left edge                             : 0.352 in
 
 ==========================================================================
 PANELS A AND B — from ../clinical-operations, verbatim from
@@ -40,7 +40,7 @@ its 'Panel A' is this figure's A; its 'Panel B' is this figure's B.
 Clinical operations figure — numbers for the legend
 source directory : /Users/cramere/OneDrive - Oregon Health & Science University/graduate/knowledgebase/00-projects/ai-oncology-review/CCR/figures/clinical-operations/data/processed
 tag              : (none)
-layout           : wide, 14.6 x 10 in
+layout           : wide, 15.23 x 10.72 in
 snapshot through : 2026-03-27 (latest decision date in the table)
 year range       : 1995-2026
 partial year     : 2026
@@ -63,7 +63,7 @@ Panel A — cumulative authorizations, log y axis
   category                        total  first year    zero years not drawn
   Detection and assessment          107        1998     1995-1997 (3 years)
   Treatment planning                 86        2018    1995-2017 (23 years)
-  Digital pathology                   8        1995                    none
+  Pathology (all classes)             8        1995                    none
 
   Each line is drawn only from the first year its cumulative count reaches one.
   A log axis cannot draw a zero, so the years above are drawn as no line at all
@@ -88,19 +88,16 @@ Panel B — marketing pathway, normalized to each field's own total
   Radiology   510(k)        185   95.9%  inside the segment  
   Radiology   De Novo         2    1.0%  above, on a leader  
   Radiology   PMA             6    3.1%  above, on a leader  
-  Pathology   510(k)          2   25.0%  inside the segment  
-  Pathology   De Novo         3   37.5%  inside the segment  
-  Pathology   PMA             3   37.5%  inside the segment  
 
-  totals           : Radiology n = 193, Pathology n = 8
+  totals           : Radiology n = 193, pathology_wsi n = 3, pathology_cytology n = 3, pathology_ngs n = 2
 
   by category, which Panel B aggregates into its two bars:
     category                          510(k)   De Novo       PMA
     Detection and assessment              99         2         6
     Treatment planning                    86         0         0
-    Digital pathology                      2         3         3
+    Pathology (all classes)                2         3         3
 
-Least clearance between any label and the paper edge: 0.050 in
+Least clearance between any label and the paper edge: 0.051 in
 
 ==========================================================================
 PANELS C AND D — from ../trends-figure, verbatim from trends.plot.summary_text.
@@ -110,17 +107,17 @@ Its 'Panel A' is this figure's C; its 'Panel B' is this figure's D.
 Trends figure — numbers for the legend
 source directory : /Users/cramere/OneDrive - Oregon Health & Science University/graduate/knowledgebase/00-projects/ai-oncology-review/CCR/figures/trends-figure/data/processed
 tag              : (none)
-papers in corpus : 43079
+papers in corpus : 43855
 year range       : 2015-2026
 partial year     : 2026
 Panel A columns  : top 12 modality combinations per theme, plus one remainder column holding every other paper in the theme
 Panel A bars     : share (percent of each theme's own papers)
 
 theme                     papers   sets  drawn  in remainder  remainder papers   share
-foundation_models            901    107     12            95               298  33.1%
-multimodal_integration      2753    261     12           249              1306  47.4%
+foundation_models            912    109     12            97               300  32.9%
+multimodal_integration      2797    262     12           250              1324  47.3%
 digital_twins                 16     12     12             0                 0   0.0%
-clinical_fda                  59     21     12             9                 9  15.3%
+clinical_fda                  61     22     12            10                10  16.4%
 
 Nothing is hidden: the remainder column is drawn, so each block's bars sum to
 its theme total.
@@ -130,15 +127,15 @@ Panel B — two stacked plots, per-year counts, separate linear y axes
   upper plot       : foundation_models/radiology, foundation_models/pathology, foundation_models/both, multimodal_integration/radiology, multimodal_integration/pathology, multimodal_integration/both
   lower plot       : digital_twins/all, virtual_staining/all, agentic_ai/all, clinical_fda/radiology, clinical_fda/pathology
   lower y scale    : 25x finer than the upper plot (range band drawn on the upper plot)
-  foundation_models/radiology      total     526   peak year    219
-  foundation_models/pathology      total     426   peak year    215
-  foundation_models/both           total      50   peak year     32
-  multimodal_integration/radiology total   2,870   peak year    847
-  multimodal_integration/pathology total   1,099   peak year    384
-  multimodal_integration/both      total     496   peak year    161
-  digital_twins/all                total      54   peak year     33
-  virtual_staining/all             total      65   peak year     21
-  agentic_ai/all                   total      37   peak year     18
-  clinical_fda/radiology           total      61   peak year     20
+  foundation_models/radiology      total     540   peak year    232
+  foundation_models/pathology      total     432   peak year    220
+  foundation_models/both           total      51   peak year     33
+  multimodal_integration/radiology total   2,921   peak year    849
+  multimodal_integration/pathology total   1,122   peak year    407
+  multimodal_integration/both      total     511   peak year    176
+  digital_twins/all                total      55   peak year     34
+  virtual_staining/all             total      66   peak year     22
+  agentic_ai/all                   total      39   peak year     20
+  clinical_fda/radiology           total      63   peak year     22
   clinical_fda/pathology           total      12   peak year      5
   pathology zero run: 2015-2021 (7 consecutive years at zero)

@@ -143,40 +143,37 @@ def _rect(
 
 # -- Wide: the two source figures side by side, at their native widths ---------
 #
-#   canvas    14.6 x 10.0 in
+#   canvas    15.23 x 10.72 in
 #   Panel A   left 0.62 in, bottom 4.200 in, 4.850 x 5.200 in   (clinops, native width)
 #   Panel B   left 0.95 in, bottom 1.400 in, 5.200 x 1.900 in   (clinops, native width)
-#   Panel C   left 8.32 in, bottom 4.968 in, 5.895 x 4.922 in   (trends, native)
-#   Panel D   left 7.60 in, bottom 0.414 in, 5.295 x 4.184 in   (trends, native)
+#   Panel C   left 9.08 in, bottom 5.068 in, 5.895 x 5.540 in   (trends, native)
+#   Panel D   left 8.12 in, bottom 0.514 in, 5.295 x 4.184 in   (trends, native)
 #
 # EVERY WIDTH AND EVERY LEFT EDGE IS ITS SOURCE FIGURE'S OWN, in inches,
 # translated. The left column is ``clinops.plot.PORTRAIT``'s geometry at offset
 # (0, 0), with only the two heights changed -- see "The left column's heights"
-# below. The right column is ``trends.plot``'s 7.5 x 10.0 canvas translated by
-# 6.88 in horizontally, rect for rect. So no panel is rescaled horizontally, no
-# panel draws narrower than the figure it came from, and neither sibling had to
-# be touched.
+# below. The right column is ``trends.plot``'s own canvas translated by
+# ``_TRENDS_DX`` horizontally, rect for rect, at whatever height and width
+# ``trends.plot.FIGURE_SIZE`` currently is -- this canvas's own height is
+# pinned to match it exactly, because no panel here is rescaled vertically. So
+# no panel draws narrower or shorter than the figure it came from, and neither
+# sibling had to be touched to make this figure work.
 #
 # The columns swapped sides on 2026-09-15: clinical operations now reads first
-# (A, B) and trends reads second (C, D). Nothing about either panel's own rect
-# changed -- same width, same height, same offset within its own block. What
-# moved is which project carries the horizontal translation: before, clinops
-# carried it (``_CLINOPS_DX = 7.80``); now trends does (``_TRENDS_DX = 6.88``),
-# and clinops sits at the untranslated origin instead. See "The 6.88 in column
-# offset" below for why that number is the earlier one's mirror image, and
-# ``docs/DECISIONS.md``, "The columns swap, clinops reads first", for why the
-# swap was made. Author's decision.
+# (A, B) and trends reads second (C, D); see ``docs/DECISIONS.md``, "The
+# columns swap, clinops reads first". Nothing about either panel's own rect
+# shape changed in that swap -- same width, same height, same offset within
+# its own block, only which project carries the horizontal translation.
 #
 # Why the canvas is wide rather than a page. Stacked at native geometry the four
-# panels need 4.92 + 4.18 + 4.05 + 1.45 = 14.6 in of panel height against about
-# 9.5 in on a printed page, and none of the three tall panels can move sideways
-# to recover it: each needs 6.8-7.0 in of width, and those widths are floors
-# rather than preferences. Trends Panel A's thirteen columns per block sit at
-# 0.102 in against ``trends.plotting.panel_a.MIN_COLUMN_WIDTH_IN`` of 0.085, and
-# its fifteen-row pitch of 13.2 pt is pinned by its own test suite. Clinops Panel
-# A places its nine device labels in DATA coordinates while their text has a
-# fixed physical width, so its 4.85 in plot width is an invariant that project
-# tests in two places.
+# panels need roughly 5.5 + 4.2 + 5.2 + 1.9 = 16.8 in of panel height against
+# about 9.5 in on a printed page, and none of the three tall panels can move
+# sideways to recover it: each needs 6.8-7.0 in of width, and those widths are
+# floors rather than preferences. Trends Panel A's columns sit against
+# ``trends.plotting.panel_a.MIN_COLUMN_WIDTH_IN``, and its row pitch is pinned
+# by its own test suite. Clinops Panel A places its nine device labels in DATA
+# coordinates while their text has a fixed physical width, so its 4.85 in plot
+# width is an invariant that project tests in two places.
 #
 # Fitting a page would therefore mean reversing two decisions argued at length in
 # the sibling DECISIONS logs -- trends Panel B's direct end-of-line labels, and
@@ -186,22 +183,20 @@ def _rect(
 # five-float limit counts items, not area, so a wide canvas costs nothing here
 # and no content is cut. See ``docs/DECISIONS.md``.
 #
-# The 6.88 in column offset. Clinops Panel A's furthest label -- "Detection and
-# assessment (radiology)" -- reaches about 6.58 in from the left column's own
-# offset of zero, so the trends block starts at 6.88 for a 0.30 in inter-column
-# gutter, which :func:`measure_gutter` measures on every build. The canvas
-# width is then set from the right: trends Panel B's end-of-line labels reach
-# about 7.50 in past the trends block's own left reference, landing at
-# 6.88 + 7.50 = 14.38 in, so 14.6 leaves about 0.2 in -- the same margin the
-# previous geometry left on this same edge, because the two columns simply
-# traded places and neither project's own reach changed. A longer device or
-# series label needs the canvas widened, not the type shrunk.
+# The 7.40 in column offset, 2026-09-29. Clinops Panel A's own furthest label
+# reaches about 7.05 in from the left column's own offset of zero -- measured
+# on the real tables, not estimated -- so the trends block starts at 7.40 for a
+# 0.35 in inter-column gutter, which :func:`measure_gutter` measures on every
+# build. The canvas width is then set from the right: trends's own canvas
+# (7.83 in wide, see ``trends.plot.FIGURE_SIZE``) already carries its own right
+# margin, so the combined canvas is simply ``_TRENDS_DX + 7.83`` = 15.23. A
+# longer device or series label needs the canvas widened, not the type shrunk.
 #
-# The left column's heights. Clinops is an 8 in figure in a 10 in column, and
-# at its native heights that surplus lands as a 2.4 in block of white below
-# Panel B -- the whole bottom-left corner of the figure empty. So the two left
-# panels grow into it instead: Panel A from 4.05 to 5.20 in and Panel B from 1.45
-# to 1.90 in, with Panel B moved down to close the gap. Only heights change.
+# The left column's heights. Clinops is an 8 in figure in a taller column, and
+# at its native heights that surplus lands as empty white below Panel B -- the
+# whole bottom-left corner of the figure empty. So the two left panels grow
+# into it instead: Panel A from 4.05 to 5.20 in and Panel B from 1.45 to
+# 1.90 in, with Panel B moved down to close the gap. Only heights change.
 # Panel A's WIDTH is the invariant its own project tests, because its device
 # labels are placed in data coordinates against fixed-width text; its height is
 # free, and giving it more of it spreads those nine labels further apart than the
@@ -209,19 +204,34 @@ def _rect(
 #
 # The cost, and it is a real one: letter B does not sit on letter D's line.
 # ``clinops.plot.LANDSCAPE`` aligns its two letters and says why -- a reader
-# scans for the letters first. That argument is kept where it counts, at the top:
-# A and C are both at 9.95 in, which is the line a reader enters the figure on.
-# Below that the two columns hold different numbers of panels at different
-# heights, so D at 4.79 in and B at 3.66 in are staggered. This is the same
-# vertical arrangement the previous geometry rendered and compared on
-# 2026-09-09 -- the staggered pair reads as two columns, the aligned pair reads
-# as an unfinished corner -- carried over unchanged because swapping the
-# columns' horizontal position gave no reason to revisit it.
+# scans for the letters first. That argument is kept where it counts, at the
+# top: A and C share a line, both reusing trends's own validated top-letter
+# position (``trends.plot``'s letter "A" at fraction 0.995 of its own canvas
+# height) rather than a value invented here, because this canvas's height is
+# now pinned to match trends's exactly -- see "Canvas height is pinned to
+# trends" below. Below that the two columns hold different numbers of panels
+# at different heights, so D reuses trends's own letter "B" position and B
+# (clinops) sits at its own established offset below Panel D; the two are
+# staggered exactly as before, carried over unchanged because none of this
+# round's changes gave a reason to revisit the vertical arrangement.
 #
 # Panel B keeps the horizontal-bar form. ``clinops.plot.LANDSCAPE`` turns that
 # panel upright because it puts it in a 3.30 x 3.55 in slot where rows would
 # waste the height and crush radiology's thin segments. Here the slot is wide and
 # short, as in the portrait, so the portrait's own orientation is right.
+#
+# Canvas height is pinned to trends, 2026-09-29. Before this date the two
+# projects' canvases happened to both be 10.0 in tall, which let the top
+# letters share an independently-chosen line (9.95 in) without either side's
+# geometry actually depending on the other's. That coincidence ended when
+# trends grew to 10.72 in tall for its own 9 pt floor (see
+# ``trends.plot.FIGURE_SIZE``): this canvas must now equal that height exactly,
+# because Panel C and Panel D are trends's own rects at native size with no
+# vertical rescaling, and a mismatched canvas height would silently stretch or
+# clip them. So this project no longer picks its own height; it reads trends's.
+# A future trends height change reaches this figure the same way a data
+# refresh does -- through the import, on the next build -- and
+# ``tests/test_plot.py`` checks the two stay equal.
 #
 # Change history:
 #   2026-09-09  first geometry, at 15.0 x 10.0 in, right column at native heights.
@@ -234,16 +244,28 @@ def _rect(
 #               offset -- only the horizontal translation moved, from clinops
 #               (7.80 in) to trends (6.88 in). Canvas size, all four panel
 #               dimensions, and the letters' y-coordinates are unchanged.
-_WIDE_CANVAS = (14.6, 10.0)
-_TRENDS_DX = 6.88
+#   2026-09-29  every FS_* constant raised to a 9 pt floor (author's request),
+#               decided in ../trends-figure/docs/DECISIONS.md. Trends's own
+#               canvas grew to 7.83 x 10.72 in for it (Panel A taller for the
+#               row-pitch floor, Panel B's bottom moved for tick clearance);
+#               this canvas's height now equals trends's exactly, its width
+#               grew to 15.23 in (_TRENDS_DX 6.88 -> 7.40 in, clinops's own
+#               reach at the bigger type measured at 7.05 in), and the shared
+#               top letter line moved from an independently-chosen 9.95 in to
+#               trends's own native letter position, 10.666 in, for the reason
+#               given in "Canvas height is pinned to trends" above. Rebuilt
+#               against the real tables: 0.054 in to the paper edge, 0.352 in
+#               of gutter.
+_WIDE_CANVAS = (15.23, 10.72)
+_TRENDS_DX = 7.40
 _PANEL_C_BOTTOM, _PANEL_C_HEIGHT = 4.20, 5.20
 _PANEL_D_BOTTOM, _PANEL_D_HEIGHT = 1.40, 1.90
 WIDE = Layout(
     name="wide",
     suffix="",
     figure_size=_WIDE_CANVAS,
-    panel_a_rect=_rect(1.440 + _TRENDS_DX, 4.968, 5.895, 4.922, _WIDE_CANVAS),
-    panel_b_rect=_rect(0.720 + _TRENDS_DX, 0.414, 5.295, 4.184, _WIDE_CANVAS),
+    panel_a_rect=_rect(1.780 + _TRENDS_DX, 5.068, 5.795, 5.540, _WIDE_CANVAS),
+    panel_b_rect=_rect(0.720 + _TRENDS_DX, 0.514, 5.295, 4.184, _WIDE_CANVAS),
     panel_c_rect=_rect(0.62, _PANEL_C_BOTTOM, 4.85, _PANEL_C_HEIGHT, _WIDE_CANVAS),
     panel_d_rect=_rect(0.95, _PANEL_D_BOTTOM, 5.20, _PANEL_D_HEIGHT, _WIDE_CANVAS),
     # The portrait's own title offsets, unchanged. They put each title 0.36 in
@@ -254,15 +276,16 @@ WIDE = Layout(
     panel_c_title_x=-(0.62 - 0.36) / 4.85,
     panel_d_title_x=-(0.95 - 0.36) / 5.20,
     # Letters sit 0.36 in above their own panel's top edge, which is where the
-    # source figures put them, except the top pair: those are pinned to 9.95 in
-    # so they share the line a reader enters the figure on. Every y-coordinate
-    # below is the same value the pre-swap geometry used -- only the letter (and
-    # so the x-coordinate, and so the project) attached to each position moved.
+    # source figures put them, except the top pair: those reuse trends's own
+    # native top-letter position (10.666 in, fraction 0.995 of its own canvas
+    # height) so they share the line a reader enters the figure on -- see
+    # "Canvas height is pinned to trends" above for why that fraction now
+    # carries over exactly rather than needing its own pinned value.
     letters=(
-        ("A", 0.084 / 14.6, 9.950 / 10.0),
-        ("B", 0.084 / 14.6, (_PANEL_D_BOTTOM + _PANEL_D_HEIGHT + 0.36) / 10.0),
-        ("C", (0.090 + _TRENDS_DX) / 14.6, 9.950 / 10.0),
-        ("D", (0.090 + _TRENDS_DX) / 14.6, 4.790 / 10.0),
+        ("A", 0.084 / 15.23, 10.6664 / 10.72),
+        ("B", 0.084 / 15.23, (_PANEL_D_BOTTOM + _PANEL_D_HEIGHT + 0.36) / 10.72),
+        ("C", (0.090 + _TRENDS_DX) / 15.23, 10.6664 / 10.72),
+        ("D", (0.090 + _TRENDS_DX) / 15.23, 5.13488 / 10.72),
     ),
     note=(
         "The two source figures side by side, every panel at its native width. "
@@ -460,6 +483,7 @@ def build_figure(
         layout.panel_d_rect,
         title_x=layout.panel_d_title_x,
         vertical=layout.panel_d_vertical,
+        authorizations=clinops_data.authorizations,
     )
 
     # Panel letters: bold serif in ink, and the largest type on the page, per

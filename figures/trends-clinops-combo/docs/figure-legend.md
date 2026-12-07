@@ -18,13 +18,11 @@ second and no longer does:
 | **C** | `../trends-figure` | Panel A — modality combinations by theme |
 | **D** | `../trends-figure` | Panel B — theme volume over time |
 
-**The source legends are not a safe starting point.**
-`../clinical-operations/docs/figure-legend.md` is **stale against its own data** — it says
-145 radiology and 9 pathology devices, a 16-fold gap, a 3/3/3 pathology split, and a
-30 March 2026 snapshot. The current tables say **193 and 8**, a **24-fold** gap, a **2/3/3**
-split, and a 27 March 2026 snapshot, and its two radiology categories have been renamed.
-The numbers below are refilled from the current summary. That file needs the same
-treatment on its own account; it is not this figure's to fix.
+**The numbers below are refilled from the current summary**, `figures/combined_figure_summary.txt`,
+never from either source project's own legend — that stays the rule even though the specific
+staleness that first motivated it (`../clinical-operations/docs/figure-legend.md` quoting
+145/9 devices against the current 193/8) was fixed on the source project's own account and no
+longer applies as of 2026-09-29 (`docs/DECISIONS.md`, "Resolved (was Open)").
 
 ---
 
@@ -83,7 +81,7 @@ and D is all article types.
 ## LaTeX float
 
 `main.tex` has no `\graphicspath`, so `combined_figure.pdf` must be copied into
-`CCR_reviews/` alongside the source. The figure is 14.6 × 10.0 in, so it wants a full page
+`CCR_reviews/` alongside the source. The figure is 15.23 × 10.72 in, so it wants a full page
 in landscape; `\includegraphics[width=\textwidth]` on a portrait page will set the type
 below legibility. AACR redraws from the sketch, so this is a proof concern rather than a
 print one, but a referee reads the proof.

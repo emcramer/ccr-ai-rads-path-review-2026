@@ -249,6 +249,21 @@ def test_panel_d_keeps_its_native_bar_width():
     assert width_in == pytest.approx(5.20, abs=1e-6)
 
 
+def test_the_canvas_height_matches_trends_exactly():
+    """Panels C and D are trends's own rects at native size, not rescaled.
+
+    That only gives the right absolute height if this canvas's height equals
+    trends's own -- otherwise the same fraction values resolve to a different
+    number of inches here than they do in trends's own build, which is a
+    silent rescale: Panel A would draw at the wrong absolute height and its
+    row pitch would no longer be the value trends's own suite measured. This
+    is pure arithmetic, not a rendering check, so it needs no draw.
+    """
+    from trends import plot as trends_plot
+
+    assert plot.WIDE.figure_size[1] == pytest.approx(trends_plot.FIGURE_SIZE[1])
+
+
 def test_the_right_column_is_the_trends_figure_translated():
     """Panels C and D are trends.plot's own rects, translated by ``_TRENDS_DX``.
 
@@ -313,7 +328,7 @@ def test_the_summary_carries_both_projects_own_numbers(
     assert "Trends figure — numbers for the legend" in text
     assert "Clinical operations figure — numbers for the legend" in text
     # The clinops sheet reports the canvas it was drawn on, which is this one.
-    assert "wide, 14.6 x 10 in" in text
+    assert "wide, 15.23 x 10.72 in" in text
 
 
 # --------------------------------------------------------------------------

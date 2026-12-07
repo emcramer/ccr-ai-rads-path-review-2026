@@ -66,10 +66,10 @@ The summary is the two projects' own summary sheets concatenated verbatim under 
 so every number still traces to the pipeline that computed it. **Refill the legend from that
 file, never by reading the picture.**
 
-## Why the canvas is 14.6 × 10.0 in
+## Why the canvas is 15.23 × 10.72 in
 
-Stacked at native geometry the four panels need 14.6 in of panel height against about 9.5 in
-on a printed page, and none of the three tall panels can move sideways: each needs
+Stacked at native geometry the four panels need over 16 in of panel height against about
+9.5 in on a printed page, and none of the three tall panels can move sideways: each needs
 6.8–7.0 in of width, and those widths are tested floors in their own projects. Fitting a
 page would mean reversing two decisions argued at length in the sibling DECISIONS logs.
 
@@ -77,7 +77,12 @@ AACR redraws every figure from the author's sketch and the five-float limit coun
 not area**, so the canvas is wide and nothing is cut. Full reasoning, and the two rejected
 alternatives, in `docs/DECISIONS.md`.
 
-**One consequence for the proof:** at 14.6 in this wants a full landscape page.
+The canvas's **height** is not this project's own choice: it is pinned to equal
+`trends.plot.FIGURE_SIZE`'s height exactly, because Panel C and Panel D are trends's own
+rects at native size with no vertical rescaling. See `docs/DECISIONS.md`, "Canvas height is
+pinned to trends."
+
+**One consequence for the proof:** at over 15 in this wants a full landscape page.
 `\includegraphics[width=\textwidth]` on a portrait page sets the type below legibility. The
 LaTeX float in `docs/figure-legend.md` uses `figure*` and `[p]` for that reason.
 
@@ -87,13 +92,15 @@ Both raise rather than warn, because a figure that is wrong in a way nobody noti
 failure mode all three of these projects keep designing against.
 
 - **`LabelOverflow` on a label off the canvas** — reuses `clinops.plot.measure_margin`.
-  Currently 0.050 in of clearance, which is the panel letters at the top edge, exactly as in
-  both source figures.
+  Currently 0.054 in of clearance, which is the panel letters at the top edge, pinned to a
+  shared line that now reuses trends's own native top-letter position (`docs/DECISIONS.md`,
+  "Canvas height is pinned to trends"). That clearance moves whenever the shared type size
+  or trends's own canvas height does.
 - **`LabelOverflow` on a label across the column gutter** — `combined.plot.measure_gutter`,
   new here. Clinops Panel A labels its nine devices in data coordinates, in a gutter that
   grows sideways into Panel C as device names get longer; that collision is near no paper
   edge, so the first guard cannot see it and neither source suite can either. Currently
-  0.301 in.
+  0.352 in.
 
 ## Before calling a revision done
 
@@ -103,10 +110,12 @@ composition (four panels, four letters, no overlaps, no gutter crossings, the 4.
 invariant, the panel-letter map); it does not cover what the panels draw, because their own
 suites do that exhaustively.
 
-## Known issue in a source project
+## Resolved: a known issue in a source project
 
-`../clinical-operations/docs/figure-legend.md` and its README are **stale against their own
-data** — 145/9 devices, a 16-fold gap, a 3/3/3 split, a 30 March 2026 snapshot. The current
-tables say 193/8, 24-fold, 2/3/3, and 27 March 2026. `docs/figure-legend.md` here is refilled
-from the current summary and flags it; the source project needs the same fix on its own
-account.
+`../clinical-operations/docs/figure-legend.md` and its README used to be **stale against
+their own data** — 145/9 devices, a 16-fold gap, a 3/3/3 split, a 30 March 2026 snapshot,
+against tables that already said 193/8, 24-fold, 2/3/3, and 27 March 2026. Fixed on the
+source project's own account as of 2026-09-29; both now read 193/8, 24-fold, 13-fold, and
+2/3/3. See `docs/DECISIONS.md`, "Resolved (was Open)". `docs/figure-legend.md` here still
+refills every number from the current summary rather than either source legend, which was
+always the rule regardless of this specific staleness.
