@@ -1,0 +1,104 @@
+# Figure 3 v2: PubMed search, as a union of arms.
+# The core arm is the submitted-figure query (trends-figure/config/corpus.yaml v1),
+# unchanged. Each supplementary arm repairs a diagnosed recall miss (docs/search-strategy.md).
+# Records are deduplicated by PMID, and each record keeps the list of arms that returned it.
+# Bump `version` on ANY content change.
+version: 1
+# Probe 2026-11-24 (window below): core 45,463; theme_no_cancer 4,730; twin 400;
+# patient_model 360. All 17 recall anchors retrieved by the union.
+date_range:            # kept identical to the submitted figure so changes are attributable
+  start: "2015/01/01"  # to search and criteria, not to elapsed time
+  end:   "2026/09/01"
+retrieval:
+  db: pubmed
+  tool: "ccr-trends-figure"
+  email: "ericscrum@gmail.com"   # existing NCBI contact from trends-figure/config/corpus.yaml
+  batch_size: 200
+  requests_per_second: 3
+  datetype: pdat
+
+blocks:
+  METHOD: >-
+    ("Artificial Intelligence"[mh] OR "Radiomics"[mh] OR "artificial intelligence"[tiab]
+    OR "machine learning"[tiab] OR "deep learning"[tiab] OR "neural network*"[tiab]
+    OR "convolutional"[tiab] OR "transformer*"[tiab] OR "foundation model*"[tiab]
+    OR "large language model*"[tiab] OR "radiomic*"[tiab] OR "pathomic*"[tiab]
+    OR "computational pathology"[tiab] OR "computer-aided detection"[tiab]
+    OR "computer-aided diagnosis"[tiab] OR "computer aided diagnosis"[tiab]
+    OR "self-supervised"[tiab] OR "vision transformer*"[tiab])
+  DOMAIN: >-
+    ("Diagnostic Imaging"[mh] OR "Radiology"[mh] OR "Image Processing, Computer-Assisted"[mh]
+    OR "Pathology"[mh] OR "radiolog*"[tiab] OR "radiograph*"[tiab] OR "medical imaging"[tiab]
+    OR "MRI"[tiab] OR "magnetic resonance imaging"[tiab] OR "computed tomography"[tiab]
+    OR "ultrasound"[tiab] OR "ultrasonograph*"[tiab] OR "sonograph*"[tiab]
+    OR "mammograph*"[tiab] OR "positron emission tomography"[tiab] OR "PET/CT"[tiab]
+    OR "PET-CT"[tiab] OR "histopatholog*"[tiab] OR "histological image*"[tiab]
+    OR "histologic image*"[tiab] OR "histology image*"[tiab] OR "histological slide*"[tiab]
+    OR "histologic slide*"[tiab] OR "histology slide*"[tiab] OR "histological section*"[tiab]
+    OR "histologic section*"[tiab] OR "histological staining"[tiab] OR "whole slide"[tiab]
+    OR "whole-slide"[tiab] OR "digital pathology"[tiab] OR "computational pathology"[tiab]
+    OR "immunohistochem*"[tiab] OR "cytopatholog*"[tiab] OR "hematoxylin"[tiab]
+    OR "haematoxylin"[tiab] OR "pathologist*"[tiab] OR "pathology report*"[tiab]
+    OR "tissue microarray*"[tiab] OR "spatial transcriptomic*"[ti]
+    OR "spatial proteomic*"[ti] OR "spatially resolved transcriptomic*"[ti]
+    OR "spatial omics"[ti] OR "imaging mass cytometry"[tiab]
+    OR "multiplex immunofluorescence"[tiab] OR "imaging mass spectrometry"[tiab])
+  CANCER: >-
+    ("Neoplasms"[mh] OR "cancer*"[tiab] OR "tumor*"[tiab] OR "tumour*"[tiab]
+    OR "oncolog*"[tiab] OR "carcinoma*"[tiab] OR "neoplas*"[tiab] OR "malignan*"[tiab]
+    OR "sarcoma*"[tiab] OR "lymphoma*"[tiab] OR "leukemia*"[tiab] OR "leukaemia*"[tiab]
+    OR "melanoma*"[tiab] OR "glioma*"[tiab] OR "glioblastoma*"[tiab] OR "myeloma*"[tiab]
+    OR "metastas*"[tiab] OR "metastat*"[tiab])
+  # Theme vocabulary that carries pathology/radiology FM and agent papers whose abstracts
+  # never name cancer (CONCH, PathChat). Used only in arm `theme_no_cancer`.
+  THEME_FM_AGENT_VS: >-
+    ("foundation model*"[tiab] OR "vision-language"[tiab] OR "visual-language"[tiab]
+    OR "vision language model*"[tiab] OR "large language model*"[tiab]
+    OR "multimodal large language"[tiab] OR "self-supervised"[tiab]
+    OR "contrastive"[tiab] OR "zero-shot"[tiab] OR "generalist"[tiab]
+    OR "copilot"[tiab] OR "AI agent*"[tiab] OR "agentic"[tiab]
+    OR "virtual stain*"[tiab] OR "virtual immunohistochem*"[tiab])
+  # Patient-specific modeling vocabulary for Route A and Route B digital twins.
+  TWIN: >-
+    ("digital twin*"[tiab] OR "virtual twin*"[tiab] OR "patient twin*"[tiab]
+    OR "cancer patient digital twin*"[tiab])
+  PATIENT_MODEL: >-
+    ("patient-specific"[tiab] OR "patient specific"[tiab] OR "personalized"[tiab]
+    OR "personalised"[tiab] OR "individualized"[tiab])
+    AND ("mathematical model*"[tiab] OR "mechanistic model*"[tiab]
+    OR "biology-based model*"[tiab] OR "biologically-based model*"[tiab]
+    OR "computational model*"[tiab] OR "data assimilation"[tiab]
+    OR "in silico"[tiab] OR "reaction-diffusion"[tiab] OR "finite element"[tiab])
+  PATH_RAD_SCOPE: >-
+    ("Pathology"[mh] OR "histopatholog*"[tiab] OR "whole slide"[tiab] OR "whole-slide"[tiab]
+    OR "digital pathology"[tiab] OR "computational pathology"[tiab] OR "pathology"[tiab]
+    OR "Diagnostic Imaging"[mh] OR "Radiology"[mh] OR "radiolog*"[tiab]
+    OR "medical imag*"[tiab] OR "chest x-ray*"[tiab] OR "CT"[tiab] OR "MRI"[tiab])
+
+arms:
+  core:
+    description: "Submitted-figure corpus: METHOD AND DOMAIN AND CANCER."
+    query: "{METHOD} AND {DOMAIN} AND {CANCER}"
+    panels: [C, D]
+  theme_no_cancer:
+    description: "FM / agent / virtual-staining vocabulary on radiology or pathology data, with no cancer requirement. Repairs CONCH and PathChat (no cancer term or Neoplasms MeSH). Cancer relevance (G2) is decided per paper."
+    query: "{THEME_FM_AGENT_VS} AND {PATH_RAD_SCOPE} NOT ({METHOD} AND {DOMAIN} AND {CANCER})"
+    panels: [C]
+    gate: "Panel C only, through Tier 0, with G2 (cancer) checked in triage. Kept out of Panel D: counting attention there would need a cancer screen of about 4,700 records."
+  twin:
+    description: "Digital-twin vocabulary in cancer, with no AI-method or imaging-domain requirement. Repairs the Ahmadian vertebroplasty twin (no imaging term) and Wu 2025."
+    query: "{TWIN} AND {CANCER}"
+    panels: [C, D]
+    gate: "G3 checked per paper for Panel C"
+  patient_model:
+    description: "Patient-specific mechanistic or computational models calibrated on imaging or pathology in cancer (Route B: Stowers, Hormuth, Patel, Chaudhuri). Panel C only, because these papers do not use the twin vocabulary that Panel D measures."
+    query: "{PATIENT_MODEL} AND {DOMAIN} AND {CANCER} NOT {TWIN}"
+    panels: [C]
+
+recall_anchors:   # every PMID must be retrieved by the union of arms; tests enforce this
+  foundation_models: ["38504017", "38504018", "38866050"]
+  multimodal_integration: ["35764743", "35944502"]
+  digital_twins: ["35347880", "40195521", "39761649", "40857110", "39503605", "40716653", "37886348", "42116079"]
+  clinical_fda: ["37541274", "41975736"]
+  virtual_staining: ["32572199"]
+  agentic_ai: ["40481323"]

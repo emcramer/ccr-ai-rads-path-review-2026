@@ -12,6 +12,7 @@ directory under `figures/`, with its own README explaining how to run it:
 | `figures/trends-figure/` | Literature-trends figure: which data modalities each research theme uses (Panel A), and how theme volume moves over time (Panel B) |
 | `figures/clinical-operations/` | FDA authorization-trends figure: cumulative oncology AI device authorizations and authorization pathway, radiology vs. pathology |
 | `figures/trends-clinops-combo/` | Combines the two pipelines above into one four-panel manuscript figure (no drawing code or data of its own — reads each sibling's `data/processed/`) |
+| `figures/figure3-revision/` | **Current manuscript Figure 3** (six panels): the revised PubMed search, the per-paper labels behind the modality and digital-twin panels, the figure tables, and the drawing code. Reuses the three projects above. Start with its `README.md` to rerun the search or redraw the figure |
 | `figures/figure1-radiology/` | Radiology row of manuscript Figure 1: acquisition → preprocessing → models → clinical task pipeline schematic |
 | `figures/figure1-combo/` | Assembles the full two-row Figure 1 (radiology + pathology panels) into a single SVG/PDF/PNG |
 
@@ -67,6 +68,10 @@ The raw corpus is roughly 1.2 GB and would require Git LFS, so it is excluded:
 | `data/interim/records.{csv,parquet}` | Parsed records (~141 MB) |
 | `data/processed/pattern_hits.csv` | Per-hit classification intermediate (~25 MB) |
 | `data/processed/paper_labels.csv` | Per-paper label table (~3 MB) |
+
+The table above is for `figures/trends-figure/`. `figures/figure3-revision/` excludes the
+same kinds of file (about 1.4 GB), plus the abstracts and full-text excerpts used for
+labeling; its README lists them.
 
 `data/raw/2026-09-02/manifest.json` **is** tracked — it records exactly which queries
 and date windows produced the corpus, so the raw payloads can be re-fetched and the
