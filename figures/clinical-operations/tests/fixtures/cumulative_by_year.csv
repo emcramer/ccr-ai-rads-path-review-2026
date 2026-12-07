@@ -1,6 +1,8 @@
 # FIXTURE — stand-in table for figure development. NOT the real pipeline output.
 # Totals match the measured FDA snapshot through 2026-03-30 (radiology cancer
-# detection 66, radiation therapy 79, pathology 9). Per-year splits in years the
+# detection 66, radiation therapy 79, pathology 9; pathology is 8 since
+# 2026-12-02, when INFINITT DPS (K243449, a slide viewer) was dropped to match
+# the live exclusion rule). Per-year splits in years the
 # source brief did not quote, radiology device names, companies and exact decision
 # dates are invented. Regenerate from data/processed/ before publishing anything.
 year,category,domain,annual_count,cumulative_count
@@ -94,9 +96,9 @@ year,category,domain,annual_count,cumulative_count
 2024,pathology,pathology,1,5
 2024,radiology_cancer_detection,radiology,10,47
 2024,radiology_radiation_therapy,radiology,13,60
-2025,pathology,pathology,4,9
+2025,pathology,pathology,3,8
 2025,radiology_cancer_detection,radiology,15,62
 2025,radiology_radiation_therapy,radiology,12,72
-2026,pathology,pathology,0,9
+2026,pathology,pathology,0,8
 2026,radiology_cancer_detection,radiology,4,66
 2026,radiology_radiation_therapy,radiology,7,79

@@ -1,0 +1,202 @@
+submission_number,year,device,company,domain,product_code,pathway,category_label,function_row,basis
+DEN200080,2021,Paige Prostate,Paige.AI,pathology,QPN,De Novo,Digital pathology,P1 Slide image analysis aids,per device
+K241232,2025,Galen Second Read,Ibex Medical Analytics Ltd.,pathology,QPN,510(k),Digital pathology,P1 Slide image analysis aids,per device
+DEN240068,2025,ArteraAI Prostate,Artera Inc.,pathology,SFH,De Novo,Digital pathology,P1 Slide image analysis aids,per device
+P950009,1995,AUTOPAP(R) 300 QC AUTOMATIC PAP SCREENER/QC SYSTEM,BD DIAGNOSTICS,pathology,NMN,PMA,Digital pathology,P2 Cytology screening systems,per device
+P940029,1995,PAPNET Testing System,"Neuromedical Systems, Inc.",pathology,MNM,PMA,Digital pathology,P2 Cytology screening systems,per device
+DEN210035,2024,Genius Digital Diagnostics System with the Genius Cervical AI algorithm,Hologic Inc.,pathology,QYV,De Novo,Digital pathology,P2 Cytology screening systems,per device
+P210011,2023,xT CDx,"Tempus Labs, Inc.",pathology,PQP,PMA,Digital pathology,P3 Sequencing assays,per device
+K250003,2025,GENESEEQPRIME NGS Tumor Profiling Assay (FFPE) (GS6005),Geneseeq Technology Inc.,pathology,PZM,510(k),Digital pathology,P3 Sequencing assays,per device
+P970058,1998,M1000 IMAGECHECKER,"Hologic, Inc.",radiology,MYN,PMA,Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+P000041,2001,RAPIDSCREEN RS-2000,RIVERAIN MEDICAL GROUP,radiology,MYN,PMA,Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+P010034,2002,SECOND LOOK ™,"ICAD, INC.",radiology,MYN,PMA,Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K123526,2012,CLEARREAD +CONFIRM,RIVERAIN TECHNOLOGIES,radiology,LLZ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K161201,2016,ClearRead CT,"RIVERAIN TECHNOLOGIES, LLC",radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+P150043,2016,QVCAD System,"QView Medical, Inc.",radiology,MYN,PMA,Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K161959,2016,ClearView cCAD,ClearView Diagnostics Inc.,radiology,LLZ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+P160009,2017,PowerLook® Tomo Detection Software,iCAD Inc,radiology,MYN,PMA,Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+DEN170022,2017,QuantX,"Quantitative Insights, Inc",radiology,POK,De Novo,Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K181704,2018,Transpara,ScreenPoint Medical BV,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K182373,2018,PowerLook Tomo Detection V2 Software,iCAD Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K190442,2019,Koios DS for Breast,"Koios Medical, Inc.",radiology,POK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K183271,2019,AI-Rad Companion (Pulmonary),"Siemens Medical Solutions USA, Inc.",radiology,JAK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K191994,2019,ProFound AI Software V2.1,iCAD Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K192287,2019,Transpara,Screenpoint Medical B.V.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K193229,2020,Transpara,ScreenPoint Medical B.V.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K193216,2020,syngo.CT Lung CAD,"Siemens Medical Solutions, Inc",radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K192854,2020,MammoScreen,Therapixel,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K193220,2020,AVIEW LCS,"Coreline Soft Co., Ltd",radiology,LLZ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K192880,2020,InferRead Lung CT.AI,"Beijing Infervision Technology Co.,Ltd.",radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K201710,2020,A View LCS,"Coreline Soft Co., Ltd.",radiology,LLZ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K201019,2020,Genius AI Detection,"Hologic, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K203582,2021,QUIBIM Precision Prostate (qp-Prostate),QUIBIM S.L.,radiology,LLZ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K202300,2021,"Optellum Virtual Nodule Clinic, Optellum software, Optellum platform",Optellum Ltd,radiology,POK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K203822,2021,ProFound AI Software V3.0,iCAD Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K203258,2021,syngo.CT Lung CAD,Siemens Healthcare GmbH,radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K203502,2021,MEDO-Thyroid,MEDO DX Pte. Ltd.,radiology,QIH,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K210404,2021,Transpara 1.7.0,ScreenPoint Medical B.V.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K201560,2021,Auto Lung Nodule Detection,"Samsung Electronics Co.,Ltd.",radiology,MYN,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K203555,2021,AmCAD-UT,AmCad BioMed Corporation,radiology,QIH,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K211678,2021,Lunit INSIGHT MMG,Lunit Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K211541,2021,MammoScreen 2.0,Therapixel,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K213096,2021,Al-Rad Companion (Pulmonary),"Siemens Medical Solutions USA, Inc.",radiology,JAK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K212616,2021,Koios DS,"Koios Medical, Inc.",radiology,POK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K210670,2021,BU-CAD,TaiHao Medical Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K220105,2022,Saige-Dx,"DeepHealth, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K212783,2022,ProstatID,"ScanMed, LLC",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K221347,2022,Transpara 1.7.2,ScreenPoint Medical B.V.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K213713,2022,AI-Rad Companion (Pulmonary),Siemens Healthcare GmBh,radiology,JAK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K221449,2022,Genius AI Detection 2.0,"Hologic, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K221592,2023,AVIEW Lung Nodule CAD,"Coreline Soft Co.,Ltd.",radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K230096,2023,Genius AI Detection 2.0 with CC-MLO Correlation,"Hologic, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K231157,2023,syngo.CT Lung CAD (Version VD30),Siemens Healthcare GmbH,radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K223133,2023,VisiRad XR,Imidex Inc.,radiology,MYN,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K231470,2023,Lunit INSIGHT DBT,Lunit Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K231805,2023,qXR-LN,Qure.ai Technologies,radiology,MYN,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K233753,2024,AI-Rad Companion (Pulmonary),Siemens Healthcare GmbH,radiology,JAK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K233196,2024,Medihub Prostate,JLK Inc.,radiology,QIH,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K240301,2024,MammoScreen® (3),Therapixel,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K240740,2024,qCT LN Quant,Qure.ai Technologies,radiology,QIH,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,per device
+K240697,2024,"See-Mode Augmented Reporting Tool, Thyroid (SMART-T)",See-Mode Technologies Pte. Ltd.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K242652,2024,Lunit INSIGHT DBT v1.1,Lunit Inc.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K240417,2024,ProFound Detection (V4.0),"iCAD, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K242130,2024,Koios DS,"Koios Medical, Inc.",radiology,POK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K241747,2024,Saige-Dx,"DeepHealth, Inc",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K241831,2024,Transpara (2.1.0),ScreenPoint Medical B.V.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K243688,2024,Saige-Dx (3.1.0),"DeepHealth, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K241770,2025,Prostate MR AI (VA10A),Siemens Healthcare GmbH,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K242683,2025,QP-Prostate® CAD,Quibim S.L.,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K243831,2025,Rayvolve LN,AZmed,radiology,MYN,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K242919,2025,V5med Lung AI,V5med Inc.,radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K240554,2025,InferRead Lung CT.AI,"Infervision Medical Technology Co., Ltd.",radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K243679,2025,MammoScreen® (4),Therapixel,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K243341,2025,Genius AI Detection 2.0,"Hologic, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K251873,2025,Saige-Dx,"DeepHealth, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K251203,2025,AVIEW Lung Nodule CAD,"Coreline Soft Co.,Ltd",radiology,OEB,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K251769,2026,RevealAI-Lung,"Precision Medical Ventures, Inc. Dba Revealdx",radiology,POK,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K251474,2026,Median LCS (internal name) / eyonis LCS (trade name) (1.0),Median Technologies,radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K253796,2026,Lunit INSIGHT DBT (V1.2),"Lunit, Inc.",radiology,QDQ,510(k),Cancer detection and assessment,R1 Detection and diagnosis aids,product code
+K183285,2019,cmTriage,"CureMetrix, Inc",radiology,QFM,510(k),Cancer detection and assessment,R2 Triage and prioritization,product code
+K200905,2020,HealthMammo,Zebra Medical Vision Ltd.,radiology,QFM,510(k),Cancer detection and assessment,R2 Triage and prioritization,product code
+K203517,2021,Saige-Q,"DeepHealth, Inc.",radiology,QFM,510(k),Cancer detection and assessment,R2 Triage and prioritization,product code
+K220080,2022,CogNet QmTRIAGE,"MedCognetics, Inc.",radiology,QFM,510(k),Cancer detection and assessment,R2 Triage and prioritization,product code
+K233108,2024,VinDr-Mammo,VinBigData Joint Stock Company,radiology,QFM,510(k),Cancer detection and assessment,R2 Triage and prioritization,product code
+K252482,2025,CogNet AI-MT+,"Medcognetics, Inc.",radiology,QFM,510(k),Cancer detection and assessment,R2 Triage and prioritization,product code
+K133649,2014,HEPATIC VCAR,GE MEDICAL SYSTEMS SCS,radiology,JAK,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K173542,2018,Arterys Oncology DL,Arterys Inc.,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K173444,2018,Quantitative Total Extensible Imaging (QTxI),"AIQ Solutions, Inc.",radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K191262,2019,aBSI,EXINI Diagnostics AB,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K191278,2019,RSI-MRI+,MultiModal Imaging Services Corporation (dba HealthLytix),radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K193281,2020,Hepatic VCAR,GE Medical Systems SCS,radiology,JAK,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K193283,2020,AI-Rad Companion Prostate MR,Siemens Medical Solutions USA Inc.,radiology,QIH,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K202501,2020,Quantib Prostate,Quantib BV,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K202229,2020,AI Metrics,"AI Metrics, LLC",radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K211655,2021,aPROMISE,EXINI Diagnostics AB,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K211431,2021,breastscape v1.0,Olea Medical,radiology,QIH,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K220590,2022,aPROMISE X,EXINI Diagnostics AB,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K221106,2022,Quantib Prostate,Quantib BV,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K221738,2022,NS-HGlio,Neosoma Inc.,radiology,QIH,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K230772,2023,Quantib Prostate,Quantib BV,radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K233998,2024,TRAQinform IQ,"AIQ Global, Inc.",radiology,LLZ,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K243863,2025,Opulus Lymphoma Precision,"Roche Molecular Systems, Inc.",radiology,QIH,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K252922,2025,Neosoma Brain Mets,"Neosoma, Inc.",radiology,QIH,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K252261,2026,InferCare RECIST,"Beijing Infervision Healthcare Medical Technology Co., Ltd.",radiology,QIH,510(k),Cancer detection and assessment,R3 Lesion quantification and response assessment,per device
+K163622,2017,Lung Vision,BODY VISION MEDICAL LTD.,radiology,LLZ,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K170250,2017,SmartTarget,"SmartTarget, Ltd.",radiology,LLZ,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K183593,2019,Lung Vision System,Body Vision Medical Ltd.,radiology,LLZ,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K210807,2021,FlightPlan for Liver,GE Medical Systems SCS,radiology,LLZ,510(k),Cancer treatment planning,R4 Procedure guidance and planning,per device
+K221624,2022,Avenda Health AI Prostate Cancer Planning Software,"Avenda Health, Inc.",radiology,POK,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K223639,2023,VisAble.IO,TechsoMed,radiology,QTZ,510(k),Cancer treatment planning,R4 Procedure guidance and planning,product code
+K231130,2023,TumorSight Viz,"SimBioSys, Inc.",radiology,QIH,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K240773,2024,VisAble.IO,Techsomed,radiology,QTZ,510(k),Cancer treatment planning,R4 Procedure guidance and planning,product code
+K240943,2024,LungVision,BodyVision Medical Ltd.,radiology,QIH,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K243189,2024,TumorSight Viz,"SimBioSys, Inc.",radiology,QIH,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K241543,2024,DrAid for Liver Segmentation,VinBrain Joint Stock Company,radiology,QIH,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K251766,2025,TumorSight Viz,"SimBioSys, Inc.",radiology,QIH,510(k),Cancer detection and assessment,R4 Procedure guidance and planning,per device
+K251931,2025,BioTraceIO Vision  (V1.7),Techsomed Medical Technologies,radiology,QTZ,510(k),Cancer treatment planning,R4 Procedure guidance and planning,product code
+K181572,2018,Workflow Box,Mirada Medical Ltd.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K190387,2019,RayStation,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K191384,2019,RayCare 2.3,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K192065,2019,Syngo.Via RT Image Suite,"Siemens Medical Solutions USA, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K193109,2020,MRCAT brain,Philips Medical Systems MR Finland,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K192377,2020,"Ethos Treatment Management, Ethos Treatment Planning, Ethos Radiotherapy System, Halcyon","Varian Medical Systems, Inc.",radiology,IYE,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K191928,2020,AccuContour,Xiamen Manteia Technology LTD.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K193252,2020,Contour ProtegeAI,MIM Software Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K201232,2020,Limbus Contour,Limbus AI Inc.,radiology,LLZ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,per device
+K201444,2020,Syngo.via RT Image Suite,"Siemens Medical Solutions USA, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K200569,2020,RayStation,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K200323,2020,AutoContour,"Radformation, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K193562,2020,AI-Rad Companion Organs RT,"Siemens Medical Solutions USA, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K202700,2021,ART-Plan,TheraPanacea,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K202284,2021,Oncospace,"Oncospace, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K203235,2021,VBrain,Vysioneer Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K202928,2021,DV. Target,Deepvoxel INC,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K203469,2021,AI Segmentation,"Varian Medical Systems, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K203610,2021,Automatic Anatomy Recognition (AAR),"Quantitative Radiology Solutions, LLC",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K210645,2021,RayStation 10.1,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K211379,2021,syngo.via RT Image Suite,Siemens Medical Solutions USA Inc.,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K211881,2021,AI Segmentation,"Varian Medical Systems, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K211867,2021,RayStation 11.0,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K212116,2021,VBrain-OAR,Vysioneer Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K210632,2021,Contour ProtegeAI,MIM Software Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K212218,2021,Advanced Algorithms for Treatment Management Applications (AATMA),Elekta Solutions AB,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K213155,2021,RT-Mind-AI,"MedMind Technology Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K213628,2021,VBrain,Vysioneer Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K213976,2022,Contour ProtégéAI,MIM Software Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K214081,2022,MRCAT Head & Neck,Philips Oy,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K212274,2022,INT Contour,Carina Medical LLC,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K220141,2022,RayStation 11B,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K220264,2022,EFAI RTSuite CT HN-Segmentation System,"Ever Fortune.AI Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K212915,2022,MVision AI Segmentation,MVision AI,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K220813,2022,ART-PLAN,TheraPanacea,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K220598,2022,AutoContour Model RADAC V2,"Radformation, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K211841,2022,MRI Planner,Spectronic Medical AB,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K220783,2022,syngo.via RT Image Suite,Siemens Medical Solutions USA Inc.,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K221305,2022,AI-Rad Companion Organs RT,"Siemens Medical Solutions USA, Inc",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K220408,2022,AVIEW RT ACS,"Coreline Soft Co.,Ltd",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K222803,2023,Oncospace,"Oncospace, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K221706,2023,AccuContour,"Manteia Technologies Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K222312,2023,RayStation 12A,RaySearch Laboratories AB (publ),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K223774,2023,Contour ProtégéAI,MIM Software Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K230575,2023,Limbus Contour,Limbus AI Inc.,radiology,LLZ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,per device
+K230685,2023,AutoContour Model RADAC V3,"Radformation, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K230023,2023,ART-Plan,Therapanacea SAS,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K230082,2023,Auto Segmentation,"GE Medical Systems, LLC",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K222728,2023,Radiation Planning Assistant (RPA),"University of Texas, MD Anderson Cancer Center",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K223724,2023,MOZI TPS,"Manteia Technologies Co., Ltd.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K231928,2023,EFAI RTSUITE CT HCAP-Segmentation System,"Ever Fortune.AI Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K231765,2023,Contour ProtégéAI,MIM Software Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K232479,2023,ART-Plan,TheraPanacea,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K231855,2024,QOCA® image Smart RT Contouring System,Quanta Computer Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K232899,2024,AI-Rad Companion Organs RT,Siemens Medical Solutions U.S.A.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K234068,2024,ART-Plan (v.2.2.0),Therapanacea SAS,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K232799,2024,syngo.via RT Image Suite,"Siemens Medical Solutions USA, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K232923,2024,Ethos Treatment Management (3.0); Ethos Treatment Planning (2.0),Varian Medical Systems Inc.,radiology,IYE,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K232928,2024,DeepContour (V1.0),"Wisdom Technologies., Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K241837,2024,Limbus Contour,Limbus AI Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K241490,2024,Contour+ (MVision AI Segmentation),MVision AI Oy,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K242729,2024,AutoContour (Model RADAC V4),"Radformation, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K250035,2025,Contour ProtégéAI+,MIM Software Inc.,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K242994,2025,OncoStudio (OS-01),"OncoSoft. Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K242822,2025,ART-Plan+ (v.3.0.0),Therapanacea SAS,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K242745,2025,AI-Rad Companion Organs RT,Siemens Healthcare GmbH,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K242925,2025,MR Contour DL,GE HealthCare,radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K240398,2025,"RayStation 2023B, RayPlan 2023B, RayStation 2024A, RayPlan 2024A, RayStation 2024A SP3, RayPlan 2024A SP3",RaySearch Laboratories AB (PUBL),radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K242748,2025,Oncospace,"Oncospace, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K250427,2025,TAIMedImg DeepMets,"Taiwan Medical Imaging Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K250440,2025,"RT Elements  (4.5); (Elements) Multiple Brain Mets SRS; (Elements) Cranial SRS; (Elements) Spine SRS; (Elements) Cranial SRS w/ Cones; (Elements) RT Planning Platform; (Elements) Dose Review; (Elements) Retreatment Review; Elements Segmentation [Cranial , Basal Ganglia, Head & Neck, Pelvic, Spine, Thoracic & Spine, Extracranial] RT; Elements AI Tumor Segmentation RT; Elements SmartBrush [Angio, Spine] RT; Elements Object Management RT",Brainlab AG,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K243919,2025,Voxel Dosimetry (00859873006226),Hermes Medical Solutions AB,radiology,QIH,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,per device
+K250064,2025,Dose+ (1.0),Mvision AI Oy,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K250780,2025,ARTAssistant,"Manteia Technologies Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K253091,2025,ART-Plan+ (v3.1.0),Therapanacea Sas,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K252188,2026,EMLA (Elekta Evo); EMLA (VersaHD); EMLA (Elekta Harmony Pro); EMLA (Elekta Infintiy); EMLA (Elekta Harmony); EMLA (Elekta Synergy),Elekta Solutions AB,radiology,IYE,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K251351,2026,AccuContour 4.0,"Manteia Technologies Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K251306,2026,Seg Pro V3 (RT-300),"Ever Fortune.Ai, Co., Ltd.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K252002,2026,Monaco RTP System (6.3),Elekta Solutions AB,radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K252304,2026,syngo.via RT Image Suite VC10,"Varian Medical Systems, Inc.",radiology,MUJ,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K260509,2026,AutoContour (RADAC V5),"Radformation, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K253270,2026,Contour ProtégéAI+,"Mim Software, Inc.",radiology,QKB,510(k),Cancer treatment planning,R5 Radiotherapy contouring and planning,product code
+K182616,2018,"NvisionVLE Imaging System, NvisionVLE Optical Probe, NvisionVLE Inflation System","NinePoint Medical, Inc.",radiology,NQQ,510(k),Cancer detection and assessment,"R6 Other (imaging systems, risk prediction)",product code
+P200003,2021,Imagio Breast Imaging System,"Seno Medical Instruments, Inc.",radiology,QNK,PMA,Cancer detection and assessment,"R6 Other (imaging systems, risk prediction)",product code
+K203578,2021,"OTIS 2.1 Optical Coherence Tomography System, THiA Optical Coherence Tomography System","Perimeter Medical Imaging AI, Inc.",radiology,NQQ,510(k),Cancer detection and assessment,"R6 Other (imaging systems, risk prediction)",product code
+DEN240047,2025,Allix5,"Clairity, Inc.",radiology,SEZ,De Novo,Cancer detection and assessment,"R6 Other (imaging systems, risk prediction)",product code

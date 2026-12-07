@@ -1,0 +1,178 @@
+# Figure 3 v2: Panel C inclusion criteria, machine-readable.
+# Human-readable source of truth: docs/criteria.md. Keep the two in sync and bump
+# `version` on ANY content change (same rule as trends-figure/config/VERSIONS.json).
+#
+# Status: DRAFT. Grading must refuse to run while `status != approved` or while any
+# decision in `decisions` has `resolved: null`.
+version: 1.4
+status: approved
+date: "2026-12-03"   # v1.4: D-11 digital twins must meet all four NASEM elements; v1.3: D-10 simulated patients
+
+modalities:   # Panel C rows; keys match trends-figure/config/modalities.yaml except spatial_metabolomics
+  # D-8: pathology = anything spatially resolved on a tissue sample (spatial omics included);
+  #      molecular = bulk assays of tissue or blood (sequencing, bulk omics, ctDNA);
+  #      clinical = structured variables, including routine labs such as a metabolic panel (D-2).
+  radiology: [mri, ct, pet, ultrasound, mammography, xray, radiology_report]
+  pathology: [he_histology, ihc, spatial_proteomics, spatial_transcriptomics, spatial_metabolomics, pathology_report]
+  # spatial_metabolomics is a grading key only (no Panel C row yet); the plot step decides
+  # whether it earns a row or folds into `other`.
+  molecular: [genomics]   # display label should read "Molecular (bulk)"
+  clinical:  [clinical_data]   # display label "Other structured clinical data"; never counts toward multimodality (D-2)
+  other:     [other]
+
+shared:
+  G1: {name: primary_research, required: true,
+       text: "Reports its own data, model, experiment or system, with analysis of real data. Reviews, perspectives, editorials, letters, protocols without results, and framework proposals with no patient-level analysis (Q-2) fail. Digital twins only (D-10): a twin framework that is implemented and run end to end on simulated (in silico, synthetic) patients passes."}
+  G2: {name: cancer, required: true,
+       text: "Oncology is a substantive subject (cancer patients, tumors, cancer tissue, screening or treatment), not one example among many diseases."}
+  G3: {name: radiology_or_pathology_data, required: true,
+       text: "At least one radiology or pathology modality is used (G4). Digital twins only (D-10): a simulated measurement of a radiology or pathology modality that the twin consumes counts."}
+  G4: {name: modality_used, required: true,
+       text: "A modality counts when the paper's own model or analysis consumes it as data: (a) as an input, or (b) as a paired data modality used as a training signal (contrastive alignment partner, or generation target such as an IHC image or ST map). Scalar or categorical labels (survival, stage, mutation/HER2 status, masks) are not modalities. Cited, compared-against or Background/Discussion-only datasets do not count."}
+
+evidence_sources: [title, abstract_objective, abstract_methods, abstract_results, fulltext_methods]
+never_evidence: [abstract_background, abstract_conclusion, fulltext_discussion]
+
+themes:
+  foundation_models:
+    panels: [C, D]
+    definition: "Develops, adapts or evaluates a model pretrained on large broad data with a task-agnostic objective, intended to transfer across tasks."
+    required:
+      FM-R1: "Central model was pretrained at scale with a task-agnostic objective (self-supervised, image-text contrastive, generative), by the authors or off-the-shelf (UNI, CONCH, Virchow, Prov-GigaPath, CT-FM, Merlin, MedSAM, GPT-4/4o, Gemini, LLaMA...). ImageNet-supervised CNN/ViT does not qualify."
+      FM-R2: "The paper develops, adapts or evaluates that FM on its own tasks (pretraining, fine-tuning, linear probe, prompting, zero-shot)."
+    supporting:
+      FM-S1: "Multiple downstream tasks, or zero/few-shot evaluation."
+      FM-S2: "Vision-language or multimodal pretraining."
+      FM-S3: "Pretraining scale reported."
+    exclude:
+      - "ImageNet transfer learning for a single task"
+      - "Self-supervised pretraining on a small in-house set for one task"
+      - "FM named only as future work"
+      - "LLM study with no radiology or pathology data (fails G3)"
+    anchors:
+      positive: ["38504017", "38504018"]
+      negative: ["41750702", "42163216"]
+      pending:  ["41991937"]      # depends on D-3
+
+  multimodal_integration:
+    panels: [C, D]
+    definition: "The paper's own model uses two or more distinct modalities measured on the same patients or samples, by fusing them as inputs or by learning a mapping between them (contrastive alignment, cross-modal generation)."
+    required:
+      MM-R1: "Two or more different Panel C rows are used (G4). PET+CT counts (D-1). Other structured clinical data (clinical_data) does NOT count toward the two rows (D-2 reversed 2026-12-03): CT+labs is not multimodal. It is still recorded as used when the paper qualifies on two other rows."
+      MM-R2: "The modalities are jointly modeled: fused for a shared prediction, or linked by alignment or generation (D-7). Scalar-label prediction from one modality does not count."
+    supporting:
+      MM-S1: "Fusion stage: early | intermediate | late."
+      MM-S2: "Ablation shows each modality adds value."
+      MM-S3: "Missing-modality handling."
+    exclude:
+      - "Multiparametric / multi-sequence MRI or multi-phase CT"
+      - "'Multimodal therapy'"
+      - "Within-modality feature fusion"
+      - "Clinical-variable-only combinations"
+      - "One imaging/pathology modality plus structured clinical variables only (D-2)"
+      - "Scalar-label prediction from a single modality (e.g. EGFR status from CT)"
+    anchors:
+      positive: ["35764743", "35944502", "32572199", "38504017"]
+      negative: ["41684966", "41702357"]
+
+  digital_twins:
+    panels: [C, D]
+    definition: "Qualifies only by meeting all four elements of the NASEM definition (route_B). Calling the work a digital twin (route_A) is recorded but is neither sufficient nor required (D-11)."
+    route_logic: "include if all(route_B)"
+    route_A:   # self-identified
+      DT-A1: "The paper's own model/system/framework is called a digital (virtual, patient) twin in title, objective or methods. Background/Discussion/future-work naming does not count."
+      DT-A2: "The twin represents a patient, or that patient's organ or tumor. (Q-1: yes)"
+    route_B:   # NASEM 2024: dynamically updated, predictive, informs decisions, bidirectional
+      DT-B1: "Patient-specific virtual representation initialized from that patient's data, with >=1 radiology or pathology modality."
+      DT-B2: "Dynamically updated: the model assimilates at least one measurement from that patient (or simulated patient, D-10) acquired after initialization, and the paper shows the model state or prediction changing with it. A single baseline calibration does not count; a static anatomical model does not count."
+      DT-B3: "Predictive: simulates beyond the available data (future state, trajectory, treatment effect)."
+      DT-B4: "Informs a defined clinical decision (dose, regimen, schedule, procedure), closing the virtual-to-physical loop."
+    supporting:
+      DT-S1: "Quantifies uncertainty."
+      DT-S2: "Computation: mechanistic | data_driven | hybrid."
+      DT-S3: "Data basis: real patient data | simulated patients | both (D-10). Recorded for every included twin so the figure and text can report how many twins were demonstrated only on simulated data."
+      DT-S4: "Route(s) satisfied: A | B | both."
+    exclude:
+      - "Closing-sentence or future-work mention"
+      - "Term collision"
+      - "Authors disclaim the twin sense"
+      - "Static patient-specific simulation that is neither named a twin nor updated/decision-linked"
+    anchors:
+      positive: ["35347880", "40195521", "39761649"]
+      negative: ["35794172", "42172162", "38438436", "41909290"]
+      pending:  ["39503605"]   # Route B decided by grading
+    nasem_source: "National Academies 2024, Foundational Research Gaps and Future Directions for Digital Twins, Summary: Definition of a Digital Twin (doi 10.17226/26894)"
+    calibration_set: "papers/digital-twins-r1/reviews/*.yaml"
+
+  clinical_fda:                    # key kept for trends.plotting.style; display label below
+    display_label: "Clinical evidence / authorization"
+    panels: [C, D]
+    definition: "Evaluates an AI system for radiology/pathology in cancer beyond retrospective development, or reports its authorization or clinical deployment."
+    tiers:   # adapted from Litt et al., J Cancer Policy 2026 (PMID 42025919)
+      T1: "Retrospective testing on patient data, single source"
+      T2: "External validation on independent data"
+      T3: "Clinician-in-the-loop / reader study"
+      T4: "Prospective evaluation (silent or interventional)"
+      T5: "Randomized trial"
+      T6: "Authorization or deployment: FDA 510(k)/De Novo/PMA, CE, NMPA/PMDA/MHRA, LDT under CLIA/CAP, reimbursement"
+    required:
+      CE-R1: "The paper's own or a named AI system is evaluated or reported at tier >= threshold (D-5)."
+      CE-R2: "The evaluation uses the system's actual outputs on patients; regulatory commentary is G1-fail."
+    supporting:
+      CE-S1: "Highest tier reached."
+      CE-S2: "Device or product name."
+      CE-S3: "Regulatory pathway or LDT status."
+      CE-S4: "Task category (screening | diagnosis | triage | treatment_planning | other), per Litt's CAD taxonomy."
+    exclude:
+      - "Drug or radiotracer approval"
+      - "FDA mentioned only in the Discussion"
+      - "Retrospective development without external validation"
+    anchors:
+      positive: ["37541274", "41975736", "42617651"]
+      negative: ["42163216"]
+
+  virtual_staining:
+    panels: [D]
+    definition: "Converts a routine H&E slide, or a label-free image of unstained tissue (D-6), into a spatially resolved image of another modality: a stain (virtual IHC, mIF) or a spatial omics map (proteomic, transcriptomic, metabolomic). (D-9)"
+    required:
+      VS-R1: "Output is an image or spatial map of a stain or a spatial omics channel (proteomic, transcriptomic or metabolomic)."
+      VS-R2: "Input is H&E, or a label-free image of unstained tissue (D-6: molecular outputs only, not virtual H&E)."
+    exclude:
+      - "Slide-level status or score prediction (HER2, PD-L1, Ki-67) with no spatial map"
+      - "Stain normalization or color transfer"
+    anchors:
+      positive: ["32572199", "41188199"]
+      negative: ["42989275", "40143808"]
+
+  agentic_ai:
+    panels: [D]
+    definition: "Builds or evaluates a language- or vision-language-model system that plans multi-step work and invokes tools or takes actions."
+    required:
+      AG-R1: "Multi-step planning or decomposition."
+      AG-R2: "Tool invocation or action-taking by the model."
+    exclude:
+      - "Single-turn chat"
+      - "Chain-of-thought prompting"
+      - "Single-step RAG"
+      - "Classical RL agents"
+      - "'Agent' meaning a drug or contrast agent"
+      - "Agent-based simulation"
+    anchors:
+      positive: ["40481323"]
+      negative: ["41644326"]
+
+decisions:   # see docs/criteria.md section 9; resolved: null blocks grading
+  D-1: {question: "Same-group, different-row modalities (PET+CT) count as multimodal?", resolved: "yes; sequences/phases within one row do not", date: "2026-11-24"}
+  D-2: {question: "How do structured clinical variables count?", resolved: "they do not count toward the two modalities (reversed; was: one modality); still recorded when used; row label is Other structured clinical data", date: "2026-12-03"}
+  D-3: {question: "General LLMs on radiology/pathology reports are FM papers?", resolved: "yes", date: "2026-11-24"}
+  D-4: {question: "How does a digital twin qualify?", resolved: "Route A (self-identified) or Route B (NASEM definition)", date: "2026-11-24"}
+  D-5: {question: "Clinical-evidence inclusion threshold?", resolved: "T3", date: "2026-11-24"}
+  D-6: {question: "Virtual staining from label-free input counts?", resolved: "yes for molecular outputs, no for virtual H&E", date: "2026-11-24"}
+  D-7: {question: "Cross-modal learning (contrastive, virtual staining) counts as multimodal integration?", resolved: "yes; paired modality used as alignment partner or generation target counts as used (G4b)", date: "2026-11-24"}
+  D-8: {question: "Which group do spatial omics and laboratory values belong to?", resolved: "spatially resolved tissue assays (spatial proteomics/transcriptomics/metabolomics) are pathology; molecular = bulk assays of tissue or blood; routine blood labs stay clinical (D-2)", date: "2026-12-01"}
+  D-9: {question: "What does virtual staining cover?", resolved: "H&E converted to any other spatially resolved modality (IHC/mIF stains, spatial proteomic/transcriptomic/metabolomic maps); D-6 stands, label-free input counts for molecular outputs", date: "2026-12-01"}
+  D-10: {question: "Does a digital twin demonstrated only on simulated patients count?", resolved: "yes; a framework that is implemented and run on simulated (in silico, synthetic) patients passes G1, the simulated radiology/pathology measurement it consumes passes G3, and each NASEM element (including B2 updating) may be demonstrated on simulated data; the data basis is recorded (DT-S3). A proposal with no implementation still fails (Q-2).", date: "2026-12-03"}
+  D-11: {question: "Is calling the work a digital twin enough?", resolved: "no; include only papers that demonstrate all four NASEM elements (B1 patient-specific, B2 updated with later data, B3 predictive, B4 informs a decision compared in the paper's own analysis). Static models that render scans or replicate morphology are excluded. Self-identification is recorded only. Supersedes the either-route rule of D-4.", date: "2026-12-04"}
+  Q-1: {question: "Route A twin must represent a patient/organ/tumor (not a clinician or device)?", resolved: "yes", date: "2026-11-24"}
+  Q-2: {question: "Framework proposal with no patient-level analysis passes G1?", resolved: "no (treated as perspective; counts in Panel D only)", date: "2026-11-24"}
+  Q-3: {question: "Re-measure Tier 0 under D-2/D-7 before Step 4?", resolved: "yes", date: "2026-11-24"}

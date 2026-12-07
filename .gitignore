@@ -9,6 +9,49 @@ figures/trends-figure/data/raw/**/*.xml
 figures/trends-figure/data/raw/**/progress.jsonl
 figures/trends-figure/data/interim/
 
+# --- figure3-revision: track the query, the per-paper labels, the figure tables ---
+# --- and the drawing code. Everything else in the folder stays local.          ---
+# Not tracked: ~1.1 GB of PubMed XML, ~300 MB of parsed records, the abstracts and
+# full-text excerpts given to the graders (publisher copyright), grading batches,
+# audit sheets, logs, the Supplemental Methods draft, the shelved bigger-font
+# variant (build_big.py and figure3_v2_biggerfont.*), and the figure legend, which
+# is written in the manuscript (see the folder's own .gitignore).
+figures/figure3-revision/*
+!figures/figure3-revision/.gitignore
+!figures/figure3-revision/README.md
+!figures/figure3-revision/pyproject.toml
+!figures/figure3-revision/requirements.txt
+!figures/figure3-revision/config/
+!figures/figure3-revision/tests/
+!figures/figure3-revision/docs/
+figures/figure3-revision/docs/*
+!figures/figure3-revision/docs/criteria.md
+!figures/figure3-revision/docs/search-strategy.md
+!figures/figure3-revision/figures/
+figures/figure3-revision/figures/*
+!figures/figure3-revision/figures/figure3_v2.pdf
+!figures/figure3-revision/figures/figure3_v2.png
+!figures/figure3-revision/figures/figure3_v2.svg
+!figures/figure3-revision/src/
+figures/figure3-revision/src/fig3v2/*
+!figures/figure3-revision/src/fig3v2/__init__.py
+!figures/figure3-revision/src/fig3v2/search.py
+!figures/figure3-revision/src/fig3v2/build.py
+!figures/figure3-revision/data/
+figures/figure3-revision/data/*
+!figures/figure3-revision/data/processed/
+figures/figure3-revision/data/processed/*
+!figures/figure3-revision/data/processed/figure/
+!figures/figure3-revision/data/grading/
+figures/figure3-revision/data/grading/*
+!figures/figure3-revision/data/grading/graded.csv
+!figures/figure3-revision/data/grading/dt_candidates_full_list.csv
+!figures/figure3-revision/data/raw/
+figures/figure3-revision/data/raw/*
+!figures/figure3-revision/data/raw/2026-11-24/
+figures/figure3-revision/data/raw/2026-11-24/*
+!figures/figure3-revision/data/raw/2026-11-24/configs/
+
 # --- Large per-record intermediates (aggregated tables are kept) ---
 figures/trends-figure/data/processed/pattern_hits.csv
 figures/trends-figure/data/processed/paper_labels.csv

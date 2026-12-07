@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ccr-figure3-revision"
+version = "0.1.0"
+description = "Revised Figure 3 for the CCR review: PubMed search, per-paper labels and the six-panel figure"
+requires-python = ">=3.12"
+# ccr-trends, ccr-clinops and ccr-combined are path dependencies, not published
+# packages, so they cannot be declared here. Install them editable alongside this
+# project; see requirements.txt and README.md.
+dependencies = ["pandas", "matplotlib", "pyyaml", "pyarrow"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

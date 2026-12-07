@@ -1331,4 +1331,61 @@ damage: Panel B draws no clinical-text series, and `#00805D` is not the modality
 (`#009E73`), which a test checks. If the figure set later needs this rule kept strictly, the
 neutral option is the fallback.
 
+## 2026-09-29 — A uniform 5% type bump
+
+**Problem (author).** "Increase the font size a little bit across the board" — for this figure,
+for clinical-operations, and for the combined four-panel figure in `../trends-clinops-combo`,
+since all three draw their type from these constants.
+
+**Decision.** Multiply every `FS_*` constant in `style.py` by the same factor (~1.05,
+rounded to 0.1 pt) rather than adjusting any one of them by hand, so the guide's hierarchy and
+its ratios (panel letter 1.47x subtitle, subtitle 1.14x axis title, axis title 1.30x anchor) are
+unchanged: `FS_PANEL_LETTER` 12.6 → 13.2, `FS_THEME_TITLE` 8.6 → 9.0, `FS_AXIS_LABEL`/`FS_TICK`
+7.5 → 7.9, `FS_BAR_VALUE` 5.5 → 5.8, `FS_NOTE` 5.8 → 6.1, `FS_SERIES_LABEL` 7.0 → 7.4.
+
+**Why 5%, not more.** `FS_TICK`/`FS_AXIS_LABEL` are the binding constraint: the matrix row
+pitch (13.6 pt, fixed by Panel A's own height and row count, not by these constants) must stay
+at least 1.7x `FS_TICK`, which caps `FS_TICK` at about 8.0 pt without also growing Panel A. 7.9
+pt clears that with a narrow margin and, measured, also clears the row-label gutter (needs about
+1.43 in of the fixed 1.44 in). Both were measured against the real modality labels and the real
+geometry, not estimated. A larger bump is possible but only by widening Panel A's height or its
+row-label gutter, which was out of scope for "a little bit."
+
+**Verified, not assumed.** All 442 tests passed unchanged at the new sizes — including the row
+pitch, row-label gutter, column-width floor, and both page-overflow sweeps — so no companion
+geometry change was needed anywhere in this project. `../clinical-operations`'s 78 tests and
+`../trends-clinops-combo`'s 20 also passed unchanged, since both import these same constants;
+see their own DECISIONS logs. All three projects' figures were rebuilt.
+
+**Consequence.** This is the one style module all three figures share, so the bump reached every
+one of them from a single edit — the "no drawing code" architecture in
+`../trends-clinops-combo/docs/DECISIONS.md` doing exactly what it was built for. `main.tex`
+currently embeds this project's `trends_figure.pdf` and clinical-operations's
+`clinical_operations_landscape.pdf` directly (the combined figure is not wired in yet), so both
+of those manuscript figures changed too, not only the combined one that prompted the request.
+
 **Revised the same day (author).** Rules and arrow `#00805D` → `#47624F`, a muted grey-green.
+
+## 2026-12-02 — Display labels harmonized with the manuscript
+
+**Decision (author).** Theme and modality labels now use the manuscript's own terms, in the
+sentence case the style guide asks for inside panels: Foundation models, Multi-modal
+integration, Digital twins, Virtual staining, Agentic systems; H&E histology, Spatial
+proteomics, Spatial transcriptomics, Pathology report, Radiography, Radiology report,
+Molecular (bulk), Structured clinical data. Keys did not change, so no data, manifest or
+config hash moved. The mapping behind each term is in `../figure3-revision/docs/criteria.md` (D-8,
+D-9) and the manuscript glossary.
+
+**Where.** `style.py` only (`THEME_LABELS`, `MODALITY_LABELS`, `SERIES_END_LABELS`) and the
+canonical-keys table in `figure-spec.md`. The term dictionaries' `label` fields are not drawn
+and were left alone, because editing them would force a version bump and ledger entry for no
+change in matching.
+
+**Held back.** `clinical_fda` keeps its old wording, only sentence-cased ("Clinical
+applications / FDA approval"). Its counts still come from the narrow term match Reviewer 1
+criticized; the manuscript's "Clinical evidence / authorization" belongs to the regraded v2
+data only.
+
+**Verified.** 442 tests here and 21 in `../trends-clinops-combo` pass; two assertions on the old
+modality strings were updated. The longest row label is now "Structured clinical data" at
+1.389 in, inside the 1.68 in gutter. The combined figure was rebuilt and inspected.

@@ -195,33 +195,37 @@ rely on shrinking to hide crowding.
 
 Themes (`theme` column values, and the `theme_<key>` column suffixes):
 
+Display labels were harmonized with the manuscript on 2026-12-02 (sentence case, manuscript
+terms; see `../figure3-revision/docs/criteria.md`). Keys did not change. `clinical_fda` keeps its
+wording until the regraded v2 data replace the term-matched counts.
+
 | Key | Display label |
 |---|---|
-| `foundation_models` | Foundation Models |
-| `multimodal_integration` | Multimodal Integration |
-| `digital_twins` | Digital Twins |
-| `clinical_fda` | Clinical Applications / FDA Approval |
-| `virtual_staining` | Virtual Staining |
-| `agentic_ai` | Agentic AI |
+| `foundation_models` | Foundation models |
+| `multimodal_integration` | Multi-modal integration |
+| `digital_twins` | Digital twins |
+| `clinical_fda` | Clinical applications / FDA approval |
+| `virtual_staining` | Virtual staining |
+| `agentic_ai` | Agentic systems |
 
 Modalities (`mod_<key>` columns, and the members of `modality_set`), in figure row order:
 
 | Key | Display label | Type |
 |---|---|---|
-| `he_histology` | H&E Histology | Imaging |
+| `he_histology` | H&E histology | Imaging |
 | `ihc` | IHC | Imaging |
-| `spatial_proteomics` | Spatial Proteomics | Imaging |
-| `spatial_transcriptomics` | Spatial Transcriptomics | Imaging |
-| `pathology_report` | Pathology Report | Text |
+| `spatial_proteomics` | Spatial proteomics | Imaging |
+| `spatial_transcriptomics` | Spatial transcriptomics | Imaging |
+| `pathology_report` | Pathology report | Text |
 | `mri` | MRI | Imaging |
 | `ct` | CT | Imaging |
 | `pet` | PET | Imaging |
 | `ultrasound` | Ultrasound | Imaging |
 | `mammography` | Mammography | Imaging |
-| `xray` | Radiography (X-ray) | Imaging |
-| `radiology_report` | Radiology Report | Text |
-| `genomics` | Genomics / Transcriptomics | Molecular |
-| `clinical_data` | Clinical / EHR Data | Structured |
+| `xray` | Radiography | Imaging |
+| `radiology_report` | Radiology report | Text |
+| `genomics` | Molecular (bulk) | Molecular |
+| `clinical_data` | Structured clinical data | Structured |
 | `other` | Other | All other |
 
 Row order groups pathology modalities, then radiology modalities, then the non-imaging data

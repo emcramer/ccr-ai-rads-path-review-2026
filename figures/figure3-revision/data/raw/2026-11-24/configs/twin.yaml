@@ -1,0 +1,17 @@
+version: 1
+date_range:
+  start: 2015/01/01
+  end: 2026/09/01
+retrieval:
+  db: pubmed
+  tool: ccr-trends-figure
+  email: ericscrum@gmail.com
+  batch_size: 200
+  requests_per_second: 3
+  datetype: pdat
+query: (("digital twin*"[tiab] OR "virtual twin*"[tiab] OR "patient twin*"[tiab] OR "cancer patient digital
+  twin*"[tiab])) AND (("Neoplasms"[mh] OR "cancer*"[tiab] OR "tumor*"[tiab] OR "tumour*"[tiab] OR "oncolog*"[tiab]
+  OR "carcinoma*"[tiab] OR "neoplas*"[tiab] OR "malignan*"[tiab] OR "sarcoma*"[tiab] OR "lymphoma*"[tiab]
+  OR "leukemia*"[tiab] OR "leukaemia*"[tiab] OR "melanoma*"[tiab] OR "glioma*"[tiab] OR "glioblastoma*"[tiab]
+  OR "myeloma*"[tiab] OR "metastas*"[tiab] OR "metastat*"[tiab]))
+_generated_from: figure3-revision/config/search.yaml v1 arm=twin

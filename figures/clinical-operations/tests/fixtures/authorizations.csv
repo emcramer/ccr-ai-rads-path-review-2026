@@ -1,6 +1,8 @@
 # FIXTURE — stand-in table for figure development. NOT the real pipeline output.
 # Totals match the measured FDA snapshot through 2026-03-30 (radiology cancer
-# detection 66, radiation therapy 79, pathology 9). Per-year splits in years the
+# detection 66, radiation therapy 79, pathology 9; pathology is 8 since
+# 2026-12-02, when INFINITT DPS (K243449, a slide viewer) was dropped to match
+# the live exclusion rule). Per-year splits in years the
 # source brief did not quote, radiology device names, companies and exact decision
 # dates are invented. Regenerate from data/processed/ before publishing anything.
 submission_number,decision_date,year,device,company,panel_lead,product_code,domain,category,category_label,pathway,regulation_number
@@ -157,4 +159,3 @@ DEN210035,2024-01-08,2024,Genius Digital Diagnostics System,Hologic,Pathology,QY
 K241232,2025-02-14,2025,Galen Second Read Prostate,Ibex Medical Analytics,Pathology,QPN,pathology,pathology,Digital pathology,510(k),864.3750
 DEN240068,2025-03-27,2025,ArteraAI Prostate Test,Artera,Pathology,SFH,pathology,pathology,Digital pathology,De Novo,864.3755
 K250003,2025-06-05,2025,GENESEEQPRIME,Genetron Health,Pathology,PZM,pathology,pathology,Digital pathology,510(k),866.6080
-K243449,2025-11-19,2025,INFINITT Digital Pathology Solution,INFINITT Healthcare,Pathology,QKQ,pathology,pathology,Digital pathology,510(k),864.3700

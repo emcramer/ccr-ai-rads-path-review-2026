@@ -424,3 +424,74 @@ assignment neither this project nor a reader has to argue about, and reassigning
 function would make the domain split a judgment call in exactly the place the comparison needs
 to be mechanical. Both are recorded here so a reader who disagrees can find them.
 **Who.** Adjudicator raised it; Claude decided to leave the panel as the boundary and disclose.
+
+## 2026-09-29 — Type bumped 5%, decided and logged in `../trends-figure` (superseded same day)
+
+**What happened.** Author's request, "increase the font size a little bit across the board,"
+covering this figure, `../trends-figure`, and the combined figure in
+`../trends-clinops-combo`. Every `FS_*` size this project draws with
+(`FS_PANEL_LETTER`, `FS_THEME_TITLE`, `FS_AXIS_LABEL`, `FS_TICK`, `FS_BAR_VALUE`, `FS_NOTE`,
+`FS_SERIES_LABEL`) is imported from `trends.plotting.style`, not defined here, so the edit and
+its full reasoning — why 5%, what the binding constraint was, what was measured rather than
+assumed — live in `../trends-figure/docs/DECISIONS.md`, "A uniform 5% type bump". Not
+duplicated here.
+**Consequence.** All 78 tests in this project passed unchanged at the new sizes, including the
+9-device gutter and 4.85 in plot-width invariants (`docs/DECISIONS.md` above, "Panel A's
+greyscale margin is thin" and the style-guide-deviations entry), so no geometry in this project
+needed to change. Unlike the combined figure, where the panel letters are pinned close to the
+top edge by design, this project's own margin has slack this bump did not spend.
+**Superseded the same day** — see the next entry. The 5% bump is kept here only as a record
+of the intermediate state; `clinical_operations.pdf` and `clinical_operations_landscape.pdf`
+were rebuilt again before either was used anywhere.
+**Who.** Claude, at the author's request; decided in `../trends-figure`.
+
+## 2026-09-29 — The 9 pt floor: one geometry change here, decided in `../trends-figure`
+
+**What happened.** Same day, the author pushed further: "the smallest the text should be
+9 pts." Decided and logged in `../trends-figure/docs/DECISIONS.md`, "The 9 pt floor" —
+`FS_PANEL_LETTER` (13.2) and `FS_THEME_TITLE` (9.0) already cleared the floor and did not
+move; everything else in this project's drawing code (`FS_AXIS_LABEL`, `FS_TICK`,
+`FS_BAR_VALUE`, `FS_NOTE`, `FS_SERIES_LABEL`) now reads 9.0.
+**The one thing that did not survive unchanged here.** `PORTRAIT`'s canvas widened from
+7.0 to 7.10 in. At 9 pt, "2025  Galen Second Read" — the longest pathology device label in
+Panel A's gutter — overran the canvas by 0.048 in; `LANDSCAPE` was unaffected, since its wider
+canvas already carried more slack on the same edge. Panel A and Panel B kept their own rects
+exactly as they were; the extra 0.10 in is pure gutter, with a small margin over the measured
+shortfall, not a re-derivation of the whole layout. See `src/clinops/plot.py`, the change-history
+note under `_PORTRAIT_CANVAS`.
+**Verified, not assumed.** All 78 tests failed loudly against the bare 9 pt sizes before this
+geometry change — `test_each_layout_builds_without_a_label_running_off[portrait]` and three
+tests downstream of it that all share the same root cause — and passed cleanly after. Both
+layouts were rebuilt: `clinical_operations.pdf` at 0.052 in of margin (was 0.084 in before this
+entry, healthy at either size), `clinical_operations_landscape.pdf` at 0.066 in (unchanged) —
+the latter is what `main.tex` embeds as `fig:clinops`.
+**Who.** Claude, at the author's request; decided in `../trends-figure`.
+
+## 2026-12-02 — Pathology devices split by device class (Reviewer 1, comment 2)
+
+**Decision (author).** The eight cancer-directed pathology devices are three kinds of
+product: whole slide image AI (Paige Prostate, Galen Second Read, ArteraAI Prostate),
+cervical cytology screeners (PAPNET, AUTOPAP, Genius Digital Diagnostics) and NGS assays
+(Tempus xT CDx, GENESEEQPRIME). Panel B now draws one bar per class when it is given the
+device table, so the reader can see that the PMA entries are the two 1995 cytology systems
+and one NGS assay, and that no whole slide image device is a PMA.
+
+**Where.** The class is assigned per submission number in `clinops.plotting.DEVICE_CLASS`,
+not as a new upstream category, because it is a fixed property of eight submissions and a
+new category would have moved the processed tables and their version ledger for a
+distinction only the figure draws. An unclassified pathology submission raises
+`UnclassifiedDevice` instead of being guessed. Panel B checks that the per-class counts add
+up to the pathway table's pathology counts. Without the device table, Panel B draws the old
+two bars.
+
+**Panel A.** It keeps one cumulative pathology line, relabelled "Pathology (all classes)"
+(two lines, so it clears the detection line near 2001). Class tags on the device labels
+("(WSI)", "(NGS)") were tried and ran off the canvas by up to 0.31 in in the standalone
+portrait layout and 0.01 in in the combined figure, so the classes are named in the legend
+instead. Three class lines were rejected: counts of one to three overlap on the log axis.
+
+**Fixtures.** INFINITT DPS (K243449) was removed from `tests/fixtures/`, matching the live
+exclusion rule (a viewer, not cancer-directed AI); pathology totals there are now 8.
+
+**Verified.** 80 tests here (two new) and 21 in `../trends-clinops-combo` pass; the combined
+figure was rebuilt and inspected.

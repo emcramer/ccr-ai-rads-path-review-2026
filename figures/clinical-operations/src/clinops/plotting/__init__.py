@@ -106,7 +106,7 @@ PATHWAY_ORDER: Final[tuple[str, ...]] = ("510(k)", "De Novo", "PMA")
 CATEGORY_LABELS: Final[dict[str, str]] = {
     "radiology_cancer_detection": "Detection and assessment",
     "radiology_radiation_therapy": "Treatment planning",
-    "pathology": "Digital pathology",
+    "pathology": "Pathology (all classes)",
 }
 
 #: Display label for each domain, used on Panel B's bars.
@@ -126,7 +126,9 @@ DOMAIN_LABELS: Final[dict[str, str]] = {
 SERIES_END_LABELS: Final[dict[str, str]] = {
     "radiology_cancer_detection": "Detection and\nassessment (radiology)",
     "radiology_radiation_therapy": "Treatment planning\n(radiology)",
-    "pathology": "Digital pathology",
+    # Two lines: on one, "classes" ran into the detection line where it crosses
+    # the pathology plateau around 2001.
+    "pathology": "Pathology\n(all classes)",
 }
 
 # --------------------------------------------------------------------------
@@ -223,6 +225,86 @@ DEVICE_LABELS: Final[dict[str, str]] = {
     "K250003": "2025  GENESEEQPRIME",
     "K243449": "2025  INFINITT DPS",
 }
+
+
+# --------------------------------------------------------------------------
+# Pathology device classes (2026-12-02, Reviewer 1 comment 2). The FDA list
+# files all eight cancer-directed pathology devices under one panel, but they are
+# three kinds of product: whole slide image AI, cervical cytology screeners and
+# next-generation sequencing assays. The class is a fixed property of each
+# submission, so it is assigned here by submission number rather than by a new
+# upstream category, which would have moved the processed tables and their
+# version ledger for a distinction only the figure draws.
+# --------------------------------------------------------------------------
+
+#: Pathology device classes, in figure order: the image AI the review is about,
+#: then the two classes that explain the 1995 start and the PMA entries.
+PATHOLOGY_CLASS_ORDER: Final[tuple[str, ...]] = (
+    "pathology_wsi",
+    "pathology_cytology",
+    "pathology_ngs",
+)
+
+#: Class of each pathology submission. A pathology submission missing here
+#: raises in :func:`device_class` rather than being guessed, because a device
+#: drawn under the wrong class would misstate exactly what the stratification is
+#: for.
+DEVICE_CLASS: Final[dict[str, str]] = {
+    "DEN200080": "pathology_wsi",       # Paige Prostate
+    "K241232": "pathology_wsi",         # Galen Second Read
+    "DEN240068": "pathology_wsi",       # ArteraAI Prostate
+    "P940029": "pathology_cytology",    # PAPNET Testing System
+    "P950009": "pathology_cytology",    # AUTOPAP 300 QC
+    "DEN210035": "pathology_cytology",  # Genius Digital Diagnostics
+    "P210011": "pathology_ngs",         # Tempus xT CDx
+    "K250003": "pathology_ngs",         # GENESEEQPRIME
+}
+
+#: Panel B row order when pathology is split by class: radiology as one field,
+#: then the three pathology classes.
+ROW_ORDER: Final[tuple[str, ...]] = ("radiology", *PATHOLOGY_CLASS_ORDER)
+
+#: The domain each Panel B row belongs to; it sets the row's hue.
+ROW_DOMAIN: Final[dict[str, str]] = {
+    "radiology": "radiology",
+    "pathology": "pathology",
+    **{key: "pathology" for key in PATHOLOGY_CLASS_ORDER},
+}
+
+#: Panel B row labels. Two lines for the pathology classes, so the label gutter
+#: holds them at 9 pt without being widened.
+ROW_LABELS: Final[dict[str, str]] = {
+    "radiology": "Radiology",
+    "pathology": "Pathology",
+    "pathology_wsi": "Pathology:\nWSI AI",
+    "pathology_cytology": "Pathology:\ncytology",
+    "pathology_ngs": "Pathology:\nNGS assay",
+}
+
+
+class UnclassifiedDevice(ValueError):
+    """A pathology submission has no device class assigned in DEVICE_CLASS."""
+
+
+def device_class(submission_number: str) -> str:
+    """Return the device class of one pathology submission.
+
+    Raises:
+        UnclassifiedDevice: If the submission is not in :data:`DEVICE_CLASS`.
+            Add it there, with a comment naming the device, before rebuilding.
+    """
+    try:
+        return DEVICE_CLASS[submission_number]
+    except KeyError:
+        raise UnclassifiedDevice(
+            f"pathology submission {submission_number} has no device class; "
+            "add it to clinops.plotting.DEVICE_CLASS"
+        ) from None
+
+
+def row_label(row: str) -> str:
+    """Return the Panel B label for ``row``, or the raw key if unknown."""
+    return ROW_LABELS.get(row, row)
 
 
 def category_label(category: str) -> str:

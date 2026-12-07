@@ -189,13 +189,19 @@ PANEL_A_THEMES: Final[tuple[str, ...]] = (
 )
 
 #: Display label for each theme key. Long labels are wrapped by the drawing code.
+#: Labels follow the manuscript's terms and the style guide's sentence case inside
+#: panels (harmonized 2026-12-02; see ../figure3-revision/docs/criteria.md). The term
+#: dictionaries' own ``label`` fields are not drawn and keep their old wording.
+#: ``clinical_fda`` keeps its old wording on purpose: the v1 counts it labels came
+#: from the narrow term match, and "Clinical evidence / authorization" belongs to
+#: the regraded v2 data only.
 THEME_LABELS: Final[dict[str, str]] = {
-    "foundation_models": "Foundation Models",
-    "multimodal_integration": "Multimodal Integration",
-    "digital_twins": "Digital Twins",
-    "clinical_fda": "Clinical Applications /\nFDA Approval",
-    "virtual_staining": "Virtual Staining",
-    "agentic_ai": "Agentic AI",
+    "foundation_models": "Foundation models",
+    "multimodal_integration": "Multi-modal integration",
+    "digital_twins": "Digital twins",
+    "clinical_fda": "Clinical applications /\nFDA approval",
+    "virtual_staining": "Virtual staining",
+    "agentic_ai": "Agentic systems",
 }
 
 #: Modality keys in figure row order: pathology, then radiology, then the
@@ -220,20 +226,20 @@ MODALITY_ORDER: Final[tuple[str, ...]] = (
 
 #: Display label for each modality key, used on the shared row axis.
 MODALITY_LABELS: Final[dict[str, str]] = {
-    "he_histology": "H&E Histology",
+    "he_histology": "H&E histology",
     "ihc": "IHC",
-    "spatial_proteomics": "Spatial Proteomics",
-    "spatial_transcriptomics": "Spatial Transcriptomics",
-    "pathology_report": "Pathology Report",
+    "spatial_proteomics": "Spatial proteomics",
+    "spatial_transcriptomics": "Spatial transcriptomics",
+    "pathology_report": "Pathology report",
     "mri": "MRI",
     "ct": "CT",
     "pet": "PET",
     "ultrasound": "Ultrasound",
     "mammography": "Mammography",
-    "xray": "Radiography (X-ray)",
-    "radiology_report": "Radiology Report",
-    "genomics": "Genomics / Transcriptomics",
-    "clinical_data": "Clinical / EHR Data",
+    "xray": "Radiography",
+    "radiology_report": "Radiology report",
+    "genomics": "Molecular (bulk)",
+    "clinical_data": "Other structured clinical data",
     "other": "Other",
 }
 
@@ -503,17 +509,17 @@ DOMAIN_LABELS: Final[dict[str, str]] = {
 #: shrunk. :func:`series_label` falls back to composing one for any series not
 #: listed, so an unexpected domain still draws.
 SERIES_END_LABELS: Final[dict[tuple[str, str], str]] = {
-    ("foundation_models", "radiology"): "Foundation Models\n(radiology)",
-    ("foundation_models", "pathology"): "Foundation Models\n(pathology)",
-    ("foundation_models", "both"): "Foundation Models\n(cross-specialty)",
-    ("multimodal_integration", "radiology"): "Multimodal Integration\n(radiology)",
-    ("multimodal_integration", "pathology"): "Multimodal Integration\n(pathology)",
-    ("multimodal_integration", "both"): "Multimodal Integration\n(cross-specialty)",
-    ("digital_twins", "all"): "Digital Twins",
-    ("virtual_staining", "all"): "Virtual Staining",
-    ("agentic_ai", "all"): "Agentic AI",
-    ("clinical_fda", "radiology"): "Clinical Applications /\nFDA Approval (radiology)",
-    ("clinical_fda", "pathology"): "Clinical Applications /\nFDA Approval (pathology)",
+    ("foundation_models", "radiology"): "Foundation models\n(radiology)",
+    ("foundation_models", "pathology"): "Foundation models\n(pathology)",
+    ("foundation_models", "both"): "Foundation models\n(cross-specialty)",
+    ("multimodal_integration", "radiology"): "Multi-modal integration\n(radiology)",
+    ("multimodal_integration", "pathology"): "Multi-modal integration\n(pathology)",
+    ("multimodal_integration", "both"): "Multi-modal integration\n(cross-specialty)",
+    ("digital_twins", "all"): "Digital twins",
+    ("virtual_staining", "all"): "Virtual staining",
+    ("agentic_ai", "all"): "Agentic systems",
+    ("clinical_fda", "radiology"): "Clinical applications /\nFDA approval (radiology)",
+    ("clinical_fda", "pathology"): "Clinical applications /\nFDA approval (pathology)",
 }
 
 # Further neutrals, below the guide's named five. These are lighter than
@@ -540,33 +546,59 @@ PARTIAL_BAND: Final[str] = "#E9E9E9"  # shading over the partial final year
 # the 12 pt matrix row pitch, and the 5.0 pt bar-value floor are all pinned by
 # ``tests/test_plot.py``.
 #
-# So the guide's *hierarchy and proportions* are preserved and its absolute
-# numbers are not. Sizes below are anchored on the tested floors at the bottom
-# of the scale and stepped upward by the guide's own ratios:
+# So the guide's *hierarchy and proportions* were preserved and its absolute
+# numbers were not, for as long as the hierarchy was the governing rule. On
+# 2026-09-29 the author overrode it with a hard floor instead: "the smallest
+# the text should be 9 pts," for this figure, clinical-operations, and the
+# combined four-panel figure in ../trends-clinops-combo, which all draw from
+# these constants. Applied literally: every size that sat below 9 pt was
+# raised to exactly 9. Two were already there or above it and did not move --
+# FS_THEME_TITLE was already 9.0, and FS_PANEL_LETTER at 13.2 was already the
+# comfortably-largest type the old hierarchy asked for, so it stayed rather
+# than being pushed further out by the same multiplier the smallest size
+# needed. The result is a two-tier scheme, 9 pt for everything but the panel
+# letter, rather than the five-step ladder the ratios below describe -- the
+# ladder is kept as a record of where these sizes came from originally, not as
+# the current rule:
 #
-#     small functional label   5.8 pt   anchor (the guide's 10-11 unit row)
-#     axis title               7.5 pt   1.29x anchor (guide 13/10.5 = 1.24x)
-#     section subtitle         8.6 pt   1.15x axis title (guide 15/13 = 1.15x)
-#     panel letter            12.6 pt   1.47x subtitle (guide 22/15 = 1.47x)
+#     small functional label   6.1 pt   anchor (the guide's 10-11 unit row)
+#     axis title               7.9 pt   1.30x anchor (guide 13/10.5 = 1.24x)
+#     section subtitle         9.0 pt   1.14x axis title (guide 15/13 = 1.15x)
+#     panel letter            13.2 pt   1.47x subtitle (guide 22/15 = 1.47x)
 #
 # The panel letter is comfortably the largest type on the page, which is what
 # the hierarchy is for. The guide's 18-unit "panel title" row has no counterpart
 # here: this figure's panels carry a letter and no title.
+#
+# Raising FS_TICK and FS_AXIS_LABEL to 9 broke two physical floors that the
+# previous, smaller sizes cleared: the matrix row pitch (needs >= 1.7x FS_TICK
+# against a row count and panel height that do not move on their own) and the
+# row-label gutter (needs to fit the longest modality label plus its pad).
+# Both are geometry, not type, so the fix is in ``trends.plot``: Panel A's own
+# rect and the whole canvas grew to match, see ``FIGURE_SIZE`` there and
+# ``docs/DECISIONS.md``, "The 9 pt floor". Measured against the real labels and
+# the real row count, not estimated. This is the second such bump; the first
+# was a 5% pass on the same date that this one immediately superseded, kept
+# below as a record of the ceiling that made a flat multiplier insufficient.
 # --------------------------------------------------------------------------
 
-FS_PANEL_LETTER: Final[float] = 12.6
-FS_THEME_TITLE: Final[float] = 8.6
-FS_AXIS_LABEL: Final[float] = 7.5
-# 7.5, not the 7.0 this figure carried under DejaVu Sans. IBM Plex Sans is the
-# narrower face -- "Genomics / Transcriptomics" measures 1.29 in against DejaVu's
-# 1.38 in at 7 pt -- so the row-label gutter gained room that the switch of face
-# paid for. Spending it on the labels rather than banking it: at 7.5 the longest
-# label needs 1.42 in of the 1.44 in gutter, which the gutter test still passes,
-# and the matrix row pitch of 13.2 pt still clears its 1.7x floor.
-FS_TICK: Final[float] = 7.5
-FS_BAR_VALUE: Final[float] = 5.5
-FS_NOTE: Final[float] = 5.8
-FS_SERIES_LABEL: Final[float] = 7.0
+FS_PANEL_LETTER: Final[float] = 13.2
+FS_THEME_TITLE: Final[float] = 9.0
+FS_AXIS_LABEL: Final[float] = 9.0
+FS_TICK: Final[float] = 9.0
+# 9.0, the floor itself. At 9 pt the then-longest modality label, "Genomics /
+# Transcriptomics", measured 1.617 in against a 2.5 pt pad, so the row-label
+# gutter widened to 1.68 in (``trends.plot._PANEL_A_RECT``) to hold it, up from
+# 1.44 in. Since the 2026-12-02 relabel the longest is "Structured clinical
+# data" at 1.389 in, so the gutter now has about 0.25 in to spare; it was left
+# as it is rather than re-flowing the panel. The matrix row pitch needs 1.7 * 9 = 15.3 pt against a fixed
+# fourteen rows; Panel A's own rect grew from 4.922 to 5.54 in of height to
+# supply it. Both numbers are in ``trends.plot``'s geometry comment, not
+# repeated here, because they are inches, not points, and belong with the rect
+# that carries them.
+FS_BAR_VALUE: Final[float] = 9.0
+FS_NOTE: Final[float] = 9.0
+FS_SERIES_LABEL: Final[float] = 9.0
 
 
 def rc_params() -> dict:

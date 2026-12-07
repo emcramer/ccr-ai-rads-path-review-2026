@@ -12,6 +12,7 @@ directory under `figures/`, with its own README explaining how to run it:
 | `figures/trends-figure/` | Literature-trends figure: which data modalities each research theme uses (Panel A), and how theme volume moves over time (Panel B) |
 | `figures/clinical-operations/` | FDA authorization-trends figure: cumulative oncology AI device authorizations and authorization pathway, radiology vs. pathology |
 | `figures/trends-clinops-combo/` | Combines the two pipelines above into one four-panel manuscript figure (no drawing code or data of its own — reads each sibling's `data/processed/`) |
+| `figures/figure3-revision/` | **Current manuscript Figure 3** (six panels): the revised PubMed search, the per-paper labels behind the modality and digital-twin panels, the figure tables, and the drawing code. Reuses the three projects above. Start with its `README.md` to rerun the search or redraw the figure |
 | `figures/figure1-radiology/` | Radiology row of manuscript Figure 1: acquisition → preprocessing → models → clinical task pipeline schematic |
 | `figures/figure1-combo/` | Assembles the full two-row Figure 1 (radiology + pathology panels) into a single SVG/PDF/PNG |
 
