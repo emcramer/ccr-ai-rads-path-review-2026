@@ -130,7 +130,13 @@ def _rect(
 #
 # Change history:
 #   2026-09-03  first geometry, at 7.0 x 8.0 in.
-_PORTRAIT_CANVAS = (7.0, 8.0)
+#   2026-09-29  widened to 7.10 x 8.0 in: the 9 pt type floor (author's
+#               request, decided in ../trends-figure/docs/DECISIONS.md, "The
+#               9 pt floor") made "2025  Galen Second Read" overflow the
+#               gutter by 0.048 in. Panel A and B kept their own rects
+#               unchanged; the extra 0.10 in is pure gutter, with a small
+#               margin over the measured shortfall.
+_PORTRAIT_CANVAS = (7.10, 8.0)
 PORTRAIT = Layout(
     name="portrait",
     suffix="",
@@ -330,6 +336,7 @@ def build_figure(
         layout.panel_b_rect,
         title_x=layout.panel_b_title_x,
         vertical=layout.panel_b_vertical,
+        authorizations=data.authorizations,
     )
 
     # Panel letters: bold serif in ink, and the largest type on the page, per

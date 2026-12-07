@@ -241,3 +241,51 @@ def test_turning_the_bars_upright_gives_the_thin_segments_more_room(tmp_path):
         "the landscape Panel B's stacked span has collapsed relative to portrait; "
         f"{spans}. A 1 % segment needs the span to stay legible."
     )
+
+
+# --- Pathology device classes (2026-12-02, Reviewer 1 comment 2) ------------
+
+
+def _fixture_data():
+    from clinops.plotting import io
+
+    return io.load_figure_data(Path(__file__).parent / "fixtures")
+
+
+def test_panel_b_splits_pathology_by_device_class():
+    """With the device table, pathology draws one bar per class, and the classes
+    add back up to the pathology bar the pathway table alone would draw."""
+    import matplotlib
+
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    from clinops.plotting import PATHOLOGY_CLASS_ORDER, ROW_ORDER, panel_b
+
+    data = _fixture_data()
+    figure = plt.figure(figsize=(6, 3))
+    split = panel_b.draw(
+        figure, data.pathways, (0.2, 0.2, 0.6, 0.6), authorizations=data.authorizations
+    )
+    whole = panel_b.draw(plt.figure(figsize=(6, 3)), data.pathways, (0.2, 0.2, 0.6, 0.6))
+    assert tuple(split.totals) == ROW_ORDER
+    assert split.totals == {
+        "radiology": whole.totals["radiology"],
+        "pathology_wsi": 3,
+        "pathology_cytology": 3,
+        "pathology_ngs": 2,
+    }
+    assert sum(split.totals[key] for key in PATHOLOGY_CLASS_ORDER) == whole.totals["pathology"]
+    # The reviewer's point, read off the bars: no whole slide image device is a PMA.
+    pma = {s.domain: s.count for s in split.segments if s.pathway == "PMA"}
+    assert pma["pathology_wsi"] == 0
+    assert pma["pathology_cytology"] == 2 and pma["pathology_ngs"] == 1
+    plt.close("all")
+
+
+def test_an_unclassified_pathology_device_fails_the_build():
+    """A new pathology device must be classed by hand, not guessed."""
+    from clinops.plotting import UnclassifiedDevice, device_class
+
+    with pytest.raises(UnclassifiedDevice, match="K999999"):
+        device_class("K999999")

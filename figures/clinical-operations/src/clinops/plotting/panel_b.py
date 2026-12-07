@@ -61,11 +61,15 @@ from trends.plotting import style
 from . import (
     CATEGORY_DOMAIN,
     DOMAIN_ORDER,
+    PATHOLOGY_CLASS_ORDER,
     PATHWAY_ORDER,
+    ROW_DOMAIN,
+    ROW_ORDER,
+    device_class,
     domain_color,
-    domain_label,
     pathway_hatch,
     pathway_label,
+    row_label,
 )
 
 #: Height of one bar, in axis units, where the bars sit one unit apart.
@@ -175,6 +179,32 @@ def _domain_counts(pathways: pd.DataFrame) -> dict[str, dict[str, int]]:
     return counts
 
 
+def _row_counts(
+    pathways: pd.DataFrame, authorizations: pd.DataFrame
+) -> dict[str, dict[str, int]]:
+    """Return counts per Panel B row: radiology as a field, pathology by class.
+
+    Radiology comes from the pathway table, exactly as before. Pathology comes
+    from the device-level table instead, one row per class, and its total is
+    checked against the pathway table so the two sources cannot drift apart.
+    """
+    domains = _domain_counts(pathways)
+    counts: dict[str, dict[str, int]] = {"radiology": dict(domains["radiology"])}
+    for key in PATHOLOGY_CLASS_ORDER:
+        counts[key] = {pathway: 0 for pathway in PATHWAY_ORDER}
+    devices = authorizations.loc[authorizations["domain"] == "pathology"]
+    for _, row in devices.iterrows():
+        counts[device_class(str(row["submission_number"]))][str(row["pathway"])] += 1
+    for pathway in PATHWAY_ORDER:
+        by_class = sum(counts[key][pathway] for key in PATHOLOGY_CLASS_ORDER)
+        if by_class != domains["pathology"][pathway]:
+            raise ValueError(
+                f"pathology {pathway}: {by_class} devices by class but "
+                f"{domains['pathology'][pathway]} in the pathway table"
+            )
+    return counts
+
+
 def draw(
     figure: Figure,
     pathways: pd.DataFrame,
@@ -182,6 +212,7 @@ def draw(
     *,
     title_x: float = 0.0,
     vertical: bool = False,
+    authorizations: pd.DataFrame | None = None,
 ) -> PanelB:
     """Draw Panel B into ``rect`` as two normalized stacked bars.
 
@@ -211,6 +242,11 @@ def draw(
             caller owns this number.
         vertical: Draw columns rather than rows. Pick it from the aspect ratio
             of ``rect``, not from taste.
+        authorizations: Validated ``authorizations.csv``. When given, the
+            pathology bar is split into one bar per device class (whole slide
+            image AI, cytology screening, NGS assay), so the pathway spread can
+            be read by class (Reviewer 1, comment 2). Without it the panel draws
+            one bar per domain, as it always did.
 
     Returns:
         A :class:`PanelB` recording every segment drawn and every total printed.
@@ -222,16 +258,21 @@ def draw(
         height * figure.get_figheight() if vertical else width * figure.get_figwidth()
     )
 
-    counts = _domain_counts(pathways)
+    if authorizations is None:
+        counts = _domain_counts(pathways)
+        rows: tuple[str, ...] = DOMAIN_ORDER
+    else:
+        counts = _row_counts(pathways, authorizations)
+        rows = ROW_ORDER
     # Reading order of the finding is "radiology does this, pathology does
     # that". Rows put radiology on top; columns put it on the left. Both are the
     # position a reader reaches first in that orientation.
-    order = DOMAIN_ORDER if vertical else tuple(reversed(DOMAIN_ORDER))
-    positions = {domain: index for index, domain in enumerate(order)}
+    order = rows if vertical else tuple(reversed(rows))
+    positions = {row: index for index, row in enumerate(order)}
 
-    # The share axis always runs 0 to 1; the categorical axis holds the domains.
+    # The share axis always runs 0 to 1; the categorical axis holds the rows.
     share_limits = (0.0, 1.0)
-    category_limits = (-_Y_PAD, len(DOMAIN_ORDER) - 1 + _Y_PAD)
+    category_limits = (-_Y_PAD, len(rows) - 1 + _Y_PAD)
     if vertical:
         ax.set_xlim(*category_limits)
         ax.set_ylim(*share_limits)
@@ -245,14 +286,14 @@ def draw(
     segments: list[Segment] = []
     totals: dict[str, int] = {}
 
-    for domain in DOMAIN_ORDER:
+    for domain in rows:
         y = positions[domain]
         total = sum(counts[domain].values())
         totals[domain] = total
         if total == 0:
             continue
-        fill = domain_color(domain)
-        deep = domain_color(domain, deep=True)
+        fill = domain_color(ROW_DOMAIN.get(domain, domain))
+        deep = domain_color(ROW_DOMAIN.get(domain, domain), deep=True)
         cursor = 0.0
         for pathway in PATHWAY_ORDER:
             count = counts[domain][pathway]
@@ -322,13 +363,13 @@ def draw(
 
     category_axis = ax.xaxis if vertical else ax.yaxis
     share_axis = ax.yaxis if vertical else ax.xaxis
-    category_axis.set_ticks([positions[domain] for domain in DOMAIN_ORDER])
+    category_axis.set_ticks([positions[domain] for domain in rows])
     category_axis.set_ticklabels(
         [
-            f"{domain_label(domain)}\nn = {totals.get(domain, 0):,}"
+            f"{row_label(domain)}\nn = {totals.get(domain, 0):,}"
             if vertical
-            else domain_label(domain)
-            for domain in DOMAIN_ORDER
+            else row_label(domain)
+            for domain in rows
         ],
         fontsize=style.FS_TICK,
         color=style.SUBTLE,
@@ -338,7 +379,10 @@ def draw(
     # No tick marks on the categorical axis: the labels name the bars, and a
     # tick would imply a scale the axis does not have.
     ax.tick_params(axis="x" if vertical else "y", length=0)
-    axis_label = "% of a field's authorizations"
+    axis_label = (
+        "% of a field's authorizations" if authorizations is None
+        else "% of each row's authorizations"
+    )
     if vertical:
         ax.set_ylabel(
             axis_label, fontsize=style.FS_AXIS_LABEL, style="italic", color=style.SUBTLE
