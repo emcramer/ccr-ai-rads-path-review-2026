@@ -1,0 +1,25 @@
+theme,article_type,n_papers
+foundation_models,Primary research,1069
+foundation_models,Review,171
+foundation_models,"Editorial, comment, letter",18
+foundation_models,Other,4
+multimodal_integration,Primary research,4003
+multimodal_integration,Review,1187
+multimodal_integration,"Editorial, comment, letter",36
+multimodal_integration,Other,45
+digital_twins,Primary research,163
+digital_twins,Review,152
+digital_twins,"Editorial, comment, letter",15
+digital_twins,Other,0
+clinical_fda,Primary research,1511
+clinical_fda,Review,231
+clinical_fda,"Editorial, comment, letter",6
+clinical_fda,Other,1
+virtual_staining,Primary research,65
+virtual_staining,Review,2
+virtual_staining,"Editorial, comment, letter",0
+virtual_staining,Other,0
+agentic_ai,Primary research,25
+agentic_ai,Review,14
+agentic_ai,"Editorial, comment, letter",1
+agentic_ai,Other,0
