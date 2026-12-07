@@ -889,8 +889,8 @@ def test_the_new_data_type_rows_sit_where_the_spec_puts_them() -> None:
     assert len(order) == 15
     assert order[-3:] == ("genomics", "clinical_data", "other")
     assert order.index("genomics") > order.index("radiology_report")
-    assert plot.style.modality_label("genomics") == "Genomics / Transcriptomics"
-    assert plot.style.modality_label("clinical_data") == "Clinical / EHR Data"
+    assert plot.style.modality_label("genomics") == "Molecular (bulk)"
+    assert plot.style.modality_label("clinical_data") == "Other structured clinical data"
 
 
 def test_the_new_rows_do_not_change_the_domain_rule() -> None:

@@ -189,13 +189,19 @@ PANEL_A_THEMES: Final[tuple[str, ...]] = (
 )
 
 #: Display label for each theme key. Long labels are wrapped by the drawing code.
+#: Labels follow the manuscript's terms and the style guide's sentence case inside
+#: panels (harmonized 2026-12-02; see ../figure3-revision/docs/criteria.md). The term
+#: dictionaries' own ``label`` fields are not drawn and keep their old wording.
+#: ``clinical_fda`` keeps its old wording on purpose: the v1 counts it labels came
+#: from the narrow term match, and "Clinical evidence / authorization" belongs to
+#: the regraded v2 data only.
 THEME_LABELS: Final[dict[str, str]] = {
-    "foundation_models": "Foundation Models",
-    "multimodal_integration": "Multimodal Integration",
-    "digital_twins": "Digital Twins",
-    "clinical_fda": "Clinical Applications /\nFDA Approval",
-    "virtual_staining": "Virtual Staining",
-    "agentic_ai": "Agentic AI",
+    "foundation_models": "Foundation models",
+    "multimodal_integration": "Multi-modal integration",
+    "digital_twins": "Digital twins",
+    "clinical_fda": "Clinical applications /\nFDA approval",
+    "virtual_staining": "Virtual staining",
+    "agentic_ai": "Agentic systems",
 }
 
 #: Modality keys in figure row order: pathology, then radiology, then the
@@ -220,20 +226,20 @@ MODALITY_ORDER: Final[tuple[str, ...]] = (
 
 #: Display label for each modality key, used on the shared row axis.
 MODALITY_LABELS: Final[dict[str, str]] = {
-    "he_histology": "H&E Histology",
+    "he_histology": "H&E histology",
     "ihc": "IHC",
-    "spatial_proteomics": "Spatial Proteomics",
-    "spatial_transcriptomics": "Spatial Transcriptomics",
-    "pathology_report": "Pathology Report",
+    "spatial_proteomics": "Spatial proteomics",
+    "spatial_transcriptomics": "Spatial transcriptomics",
+    "pathology_report": "Pathology report",
     "mri": "MRI",
     "ct": "CT",
     "pet": "PET",
     "ultrasound": "Ultrasound",
     "mammography": "Mammography",
-    "xray": "Radiography (X-ray)",
-    "radiology_report": "Radiology Report",
-    "genomics": "Genomics / Transcriptomics",
-    "clinical_data": "Clinical / EHR Data",
+    "xray": "Radiography",
+    "radiology_report": "Radiology report",
+    "genomics": "Molecular (bulk)",
+    "clinical_data": "Other structured clinical data",
     "other": "Other",
 }
 
@@ -503,17 +509,17 @@ DOMAIN_LABELS: Final[dict[str, str]] = {
 #: shrunk. :func:`series_label` falls back to composing one for any series not
 #: listed, so an unexpected domain still draws.
 SERIES_END_LABELS: Final[dict[tuple[str, str], str]] = {
-    ("foundation_models", "radiology"): "Foundation Models\n(radiology)",
-    ("foundation_models", "pathology"): "Foundation Models\n(pathology)",
-    ("foundation_models", "both"): "Foundation Models\n(cross-specialty)",
-    ("multimodal_integration", "radiology"): "Multimodal Integration\n(radiology)",
-    ("multimodal_integration", "pathology"): "Multimodal Integration\n(pathology)",
-    ("multimodal_integration", "both"): "Multimodal Integration\n(cross-specialty)",
-    ("digital_twins", "all"): "Digital Twins",
-    ("virtual_staining", "all"): "Virtual Staining",
-    ("agentic_ai", "all"): "Agentic AI",
-    ("clinical_fda", "radiology"): "Clinical Applications /\nFDA Approval (radiology)",
-    ("clinical_fda", "pathology"): "Clinical Applications /\nFDA Approval (pathology)",
+    ("foundation_models", "radiology"): "Foundation models\n(radiology)",
+    ("foundation_models", "pathology"): "Foundation models\n(pathology)",
+    ("foundation_models", "both"): "Foundation models\n(cross-specialty)",
+    ("multimodal_integration", "radiology"): "Multi-modal integration\n(radiology)",
+    ("multimodal_integration", "pathology"): "Multi-modal integration\n(pathology)",
+    ("multimodal_integration", "both"): "Multi-modal integration\n(cross-specialty)",
+    ("digital_twins", "all"): "Digital twins",
+    ("virtual_staining", "all"): "Virtual staining",
+    ("agentic_ai", "all"): "Agentic systems",
+    ("clinical_fda", "radiology"): "Clinical applications /\nFDA approval (radiology)",
+    ("clinical_fda", "pathology"): "Clinical applications /\nFDA approval (pathology)",
 }
 
 # Further neutrals, below the guide's named five. These are lighter than
@@ -580,10 +586,12 @@ FS_PANEL_LETTER: Final[float] = 13.2
 FS_THEME_TITLE: Final[float] = 9.0
 FS_AXIS_LABEL: Final[float] = 9.0
 FS_TICK: Final[float] = 9.0
-# 9.0, the floor itself. At 9 pt the longest modality label, "Genomics /
-# Transcriptomics", measures 1.617 in against a 2.5 pt pad, so the row-label
+# 9.0, the floor itself. At 9 pt the then-longest modality label, "Genomics /
+# Transcriptomics", measured 1.617 in against a 2.5 pt pad, so the row-label
 # gutter widened to 1.68 in (``trends.plot._PANEL_A_RECT``) to hold it, up from
-# 1.44 in. The matrix row pitch needs 1.7 * 9 = 15.3 pt against a fixed
+# 1.44 in. Since the 2026-12-02 relabel the longest is "Structured clinical
+# data" at 1.389 in, so the gutter now has about 0.25 in to spare; it was left
+# as it is rather than re-flowing the panel. The matrix row pitch needs 1.7 * 9 = 15.3 pt against a fixed
 # fourteen rows; Panel A's own rect grew from 4.922 to 5.54 in of height to
 # supply it. Both numbers are in ``trends.plot``'s geometry comment, not
 # repeated here, because they are inches, not points, and belong with the rect

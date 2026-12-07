@@ -1,12 +1,12 @@
 {
-  "generated_utc": "2026-09-29T17:29:28Z",
+  "generated_utc": "2026-11-20T23:13:01Z",
   "tool": "trends.classify",
-  "python": "3.13.2",
+  "python": "3.13.1",
   "pandas": "3.0.5",
   "input": {
     "records": "data/interim/records.parquet",
-    "sha256": "b32642d6c1481ad85f3fbba2b5a631c5a0023796a08c907e61ac9aa32fdd7839",
-    "n_records": 45004
+    "sha256": "ac192ca7b45f3edabe4bbf5ce13bafd8432ae8b12a3b3ba61174cf4d88bf8027",
+    "n_records": 45444
   },
   "config": {
     "themes": {
@@ -32,13 +32,13 @@
     }
   },
   "counts": {
-    "records_in": 45004,
-    "records_retained": 43434,
-    "records_analysed": 43434,
-    "records_primary_research": 36584,
+    "records_in": 45444,
+    "records_retained": 43855,
+    "records_analysed": 43855,
+    "records_primary_research": 36897,
     "denominators": {
-      "panel_b_engagement": 43434,
-      "panel_a_primary_research": 36584,
+      "panel_b_engagement": 43855,
+      "panel_a_primary_research": 36897,
       "note": "Different populations by the author's ruling of 2026-09-08. No number from one panel may be quoted against the other."
     },
     "exclusions": {
@@ -46,20 +46,20 @@
       "missing_pmid": 0,
       "missing_year": 0,
       "outside_date_range": 84,
-      "non_specialty_only": 1477
+      "non_specialty_only": 1496
     },
     "exclusion_detail": {
       "secondary_publication_type": {
-        "Review": 5015,
-        "Systematic Review": 897,
-        "Editorial": 468,
-        "Meta-Analysis": 402,
-        "Comment": 379,
-        "Letter": 227,
-        "Retracted Publication": 168,
+        "Review": 5093,
+        "Systematic Review": 921,
+        "Editorial": 473,
+        "Meta-Analysis": 410,
+        "Comment": 381,
+        "Letter": 228,
+        "Retracted Publication": 172,
         "Published Erratum": 108,
         "Scoping Review": 82,
-        "Practice Guideline": 17,
+        "Practice Guideline": 18,
         "Historical Article": 16,
         "News": 12,
         "Guideline": 2
@@ -70,53 +70,53 @@
     },
     "combination_shortfalls": {
       "panel_a_held_out": {
-        "multimodal_integration": 991
+        "multimodal_integration": 998
       },
       "corpus_wide": {
-        "multimodal_integration": 1623
+        "multimodal_integration": 1642
       },
       "note": "Panel A's view excludes these; the label is kept and Panel B counts them. corpus_wide is the over-call measure and should fall as the theme vocabulary is tightened."
     },
     "papers_per_theme": {
-      "foundation_models": 1225,
-      "multimodal_integration": 5108,
-      "digital_twins": 54,
-      "clinical_fda": 91,
-      "virtual_staining": 65,
-      "agentic_ai": 37
+      "foundation_models": 1248,
+      "multimodal_integration": 5202,
+      "digital_twins": 55,
+      "clinical_fda": 93,
+      "virtual_staining": 66,
+      "agentic_ai": 39
     },
     "papers_per_theme_primary_research": {
-      "foundation_models": 1051,
-      "multimodal_integration": 3936,
+      "foundation_models": 1063,
+      "multimodal_integration": 3989,
       "digital_twins": 20,
-      "clinical_fda": 69,
-      "virtual_staining": 63,
-      "agentic_ai": 26
+      "clinical_fda": 70,
+      "virtual_staining": 64,
+      "agentic_ai": 25
     },
     "papers_per_modality": {
-      "he_histology": 7117,
-      "ihc": 2986,
-      "spatial_proteomics": 333,
-      "spatial_transcriptomics": 464,
-      "pathology_report": 229,
-      "mri": 12465,
-      "ct": 12662,
-      "pet": 3341,
-      "ultrasound": 4780,
-      "mammography": 2217,
-      "xray": 608,
-      "radiology_report": 329,
-      "genomics": 4883,
-      "clinical_data": 6136,
-      "other": 6362
+      "he_histology": 7190,
+      "ihc": 3025,
+      "spatial_proteomics": 339,
+      "spatial_transcriptomics": 480,
+      "pathology_report": 232,
+      "mri": 12583,
+      "ct": 12789,
+      "pet": 3375,
+      "ultrasound": 4824,
+      "mammography": 2238,
+      "xray": 615,
+      "radiology_report": 331,
+      "genomics": 4954,
+      "clinical_data": 6237,
+      "other": 6436
     },
     "papers_per_domain": {
-      "radiology": 27564,
-      "pathology": 7548,
-      "none": 6190,
-      "both": 2132
+      "radiology": 27818,
+      "pathology": 7635,
+      "none": 6243,
+      "both": 2159
     },
-    "papers_with_no_theme": 37273
+    "papers_with_no_theme": 37585
   },
   "config_changed_during_run": [],
   "partial_year": {
@@ -128,34 +128,34 @@
     "last": 2026
   },
   "other_assignment": {
-    "by_pattern": 1497,
-    "by_fallback": 4865,
-    "total": 6362
+    "by_pattern": 1528,
+    "by_fallback": 4908,
+    "total": 6436
   },
   "outputs": {
     "paper_labels": {
       "path": "data/processed/paper_labels.csv",
-      "sha256": "912eda336d4d7de45fbf3af394e44db038667c1a79b918dd9dd408f0c559beb4"
+      "sha256": "7c9414554c10108413ab291beb6555f8545ee7379c1ae75f639df58e7a301933"
     },
     "combination_counts": {
       "path": "data/processed/combination_counts.csv",
-      "sha256": "7c866c3c42a204ee488f50d5b963e9b72b39c2f30dc303c2ccdbb68c176ce2a2"
+      "sha256": "6e3053cf17337b28870c03e86ae9cb64641d9b6bbc92a1320f83d72ed0ea0581"
     },
     "theme_year_counts": {
       "path": "data/processed/theme_year_counts.csv",
-      "sha256": "784dc0405b60b237fe1193d25fc175d90e663bb9d45abcfcac1a817efad6b14e"
+      "sha256": "e4cd7c3ea821050c6c03da08d82f01a722819e46f49aba49c1bfad947a3b0368"
     },
     "exclusions": {
       "path": "data/processed/exclusions.csv",
-      "sha256": "922c965833257db20e9bc25b7b30623bdbc1b2601cb82d4c483927496c102a9b"
+      "sha256": "c199ca7811b319e323f23d6811b09d4cb83a6c627746ba55de634cabe20802da"
     },
     "pattern_hits": {
       "path": "data/processed/pattern_hits.csv",
-      "sha256": "4cd1f3ddfc055cb79d29fa7465f2c34a4a6e0f277e5a7105e88bb22b1204cc57"
+      "sha256": "656d540b852e110506a20a5866703a0f2ab210f4438c43d7ef03ec55df1ffa20"
     },
     "report": {
       "path": "data/processed/classification_report.txt",
-      "sha256": "336a5a7c76a86be954eee60ecbf9aee96f971a7f21116aa0ed4ba9ce3099f976"
+      "sha256": "6dfe329f77143618f17d377f97254a4fe2ed87a4d7e27cd0118383b864d3933e"
     }
   }
 }

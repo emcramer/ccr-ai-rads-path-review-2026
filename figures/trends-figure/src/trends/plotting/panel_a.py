@@ -300,9 +300,24 @@ def _caption_width_in(summary: "TailSummary") -> float:
 #: Clear space beside a block's captions, in inches.
 _CAPTION_GAP_IN: Final[float] = 0.05
 
-#: Vertical drop from the remainder's "+N sets" line to the theme-total line,
-#: in figure fraction. One line of note type plus a little air.
-_CAPTION_LINE_DROP: Final[float] = 0.011
+#: Line-height multiple that clears one line of ``FS_NOTE`` type plus a little
+#: air, used by :func:`_caption_line_drop` below.
+_CAPTION_LINE_HEIGHT: Final[float] = 1.3
+
+
+def _caption_line_drop(figure: Figure) -> float:
+    """Vertical drop from the remainder's "+N sets" line to the theme-total line.
+
+    In figure fraction, computed from ``style.FS_NOTE`` and the figure's actual
+    height rather than pinned as a constant. It used to be a bare figure-fraction
+    number, 0.011, tuned by eye for the type size of the day. That number is what
+    a 6.1 pt note needs; it is not what a 9 pt one needs, and the two lines
+    collided the day ``FS_NOTE`` was raised to a 9 pt floor without this changing
+    to match. Deriving it from the current type size and canvas means the next
+    type change does not have to remember to retune it here too.
+    """
+    line_height_in = _CAPTION_LINE_HEIGHT * style.FS_NOTE / 72.0
+    return line_height_in / figure.get_figheight()
 
 
 def _slots_with_captions(
@@ -871,7 +886,7 @@ def _draw_block_note(
     # construction rather than by arithmetic on approximate glyph widths.
     figure.text(
         x_center,
-        y_bottom - 0.012 - _CAPTION_LINE_DROP,
+        y_bottom - 0.012 - _caption_line_drop(figure),
         text,
         ha="center",
         va="top",

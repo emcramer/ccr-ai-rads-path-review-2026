@@ -30,33 +30,37 @@ from matplotlib.figure import Figure  # noqa: E402
 from .plotting import io, panel_a, panel_b, style  # noqa: E402
 
 #: Figure size in inches. The width fits a single manuscript page; the height is
-#: whatever the fifteen matrix rows and a readable Panel B require. Nothing is
+#: whatever the fourteen matrix rows and a readable Panel B require. Nothing is
 #: shrunk to hide crowding. The height grew from 8.3 in when the modality list
 #: went from eleven rows to thirteen, so that the matrix row pitch stayed near
-#: 13.5 pt; from 8.7 in when Panel B became two stacked plots; and from 9.2 in on
-#: 2026-09-02, when Panel B went from five lines to ten.
+#: 13.5 pt; from 8.7 in when Panel B became two stacked plots; from 9.2 in on
+#: 2026-09-02, when Panel B went from five lines to ten; and from 10.0 in on
+#: 2026-09-29, when every type size in ``style.py`` was raised to a 9 pt floor
+#: (author's request) and both panels needed more room to carry it -- see
+#: "Panel A grows for the 9 pt floor" and "Panel B's bottom margin" below.
 #:
-#: That last growth is bought entirely for Panel B's end-of-line labels. Panel B
-#: labels its lines directly rather than with a legend box, and six labels now
-#: stack beside the upper plot, most of them two lines deep: about 1.8 in of type
-#: that has to sit near the line ends rather than in a solid block. Panel A keeps
-#: its absolute size across all of these -- 4.92 in -- so every added inch is
-#: Panel B's. The alternative was type below the floors ``tests/test_plot.py``
-#: pins, which is not on the table.
-FIGURE_SIZE: tuple[float, float] = (7.5, 10.0)
+#: The 9.2 -> 10.0 growth was bought entirely for Panel B's end-of-line labels.
+#: Panel B labels its lines directly rather than with a legend box, and six
+#: labels now stack beside the upper plot, most of them two lines deep: about
+#: 1.8 in of type that has to sit near the line ends rather than in a solid
+#: block. Panel A kept its absolute height across all of these -- 4.92 in --
+#: until the 9 pt floor made that no longer possible. The alternative was type
+#: below the floors ``tests/test_plot.py`` pins, which is not on the table.
+FIGURE_SIZE: tuple[float, float] = (7.83, 10.72)
 
 #: Base name of the output files, before the optional tag.
 OUTPUT_STEM = "trends_figure"
 
-# Figure-fraction geometry. These are fractions of a canvas whose height changed
-# on 2026-09-02, so read them as the inches they stand for: Panel A is 4.92 in
-# tall, unchanged, and Panel B is 4.18 in, up from 3.39 in.
+# Figure-fraction geometry. These are fractions of a canvas whose height and
+# width both changed on 2026-09-29, so read them as the inches they stand for:
+# Panel A is 5.54 in tall, up from 4.92 in, and Panel B is 4.18 in, unchanged
+# since 2026-09-02.
 #
 # Panel A's left edge is where the matrix begins; the
 # space to its left holds the modality row labels and the bar axis, and so must
-# be at least as wide as the longest modality label plus its tick pad -- 1.42 in
-# for "Genomics / Transcriptomics" at 7.5 pt, which is why the gutter widened when
-# the modality list went from thirteen rows to fifteen. Panel B's
+# be at least as wide as the longest modality label plus its tick pad -- 1.65 in
+# for "Genomics / Transcriptomics" at 9 pt (was 1.42 in at 7.5 pt before the
+# 2026-09-29 type bump). Panel B's
 # rectangle covers both of its stacked plots and the gap between them; the space
 # to its right holds the end-of-line labels and the space below it the shared
 # x axis.
@@ -66,8 +70,36 @@ OUTPUT_STEM = "trends_figure"
 # count underneath, centred: at full width that caption ran off the paper and
 # still rendered. ``tests/test_plot.py`` now measures every label against the
 # canvas, so the next thing to overflow fails instead of printing half.
-_PANEL_A_RECT = (0.192, 0.4968, 0.786, 0.4922)
-_PANEL_B_RECT = (0.096, 0.0414, 0.706, 0.4184)
+#
+# Panel A grows for the 9 pt floor, 2026-09-29. Author's request: "the smallest
+# the text should be 9 pts," for this figure, clinical-operations, and the
+# combined four-panel figure, which all draw from these same constants. Every
+# ``FS_*`` below 9 pt was raised to exactly 9; ``FS_THEME_TITLE`` was already
+# there and ``FS_PANEL_LETTER`` was already above it, so neither moved. Raising
+# ``FS_TICK`` to 9 breaks the row-pitch floor unless Panel A's own height grows
+# to match: the pitch a fixed row count gets out of a fixed height is pure
+# arithmetic, so the only way to keep 15 rows -- fourteen now -- legible at a
+# bigger size is to give the panel more height. Measured, not estimated: at
+# 9 pt the floor (``1.7 * FS_TICK`` = 15.3 pt) needs 5.518 in of panel height
+# against the 4.922 in it had; 5.54 in was chosen for a small margin. The
+# left gutter needed the same treatment: the longest modality label at 9 pt
+# measures 1.617 in against a 2.5 pt pad, so 1.68 in was chosen, up from
+# 1.44 in. Both numbers came from rendering the real labels at the real
+# fonts, not from scaling the old figures by eye.
+#
+# Panel B's bottom margin, 2026-09-29. Panel B's own rect kept its width and
+# height, but its bottom moved from 0.414 to 0.514 in, and the canvas grew a
+# matching 0.10 in so Panel A's own bottom, top margin, and the gap between the
+# two panels are all unchanged. This was not caught by measuring Panel A's
+# floors: it showed up only when this figure's real current tables were drawn
+# at the combined figure's canvas, where a lower-plot tick label ("-10", the
+# axis padding below zero) landed 0.018 in from the paper's bottom edge --
+# this figure's own suite runs on fixture tables whose y-range never reached
+# that tick. 0.10 in of added clearance was chosen as a safety margin over the
+# shortfall, not the bare minimum, since the exact tick a future data refresh
+# produces cannot be predicted from here.
+_PANEL_A_RECT = (0.2274, 0.4728, 0.7401, 0.5168)
+_PANEL_B_RECT = (0.0920, 0.0479, 0.6762, 0.3903)
 
 
 @dataclass(frozen=True)
