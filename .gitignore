@@ -32,6 +32,7 @@ figures/figure3-revision/figures/*
 !figures/figure3-revision/figures/figure3_v2.pdf
 !figures/figure3-revision/figures/figure3_v2.png
 !figures/figure3-revision/figures/figure3_v2.svg
+!figures/figure3-revision/reference/
 !figures/figure3-revision/src/
 figures/figure3-revision/src/fig3v2/*
 !figures/figure3-revision/src/fig3v2/__init__.py

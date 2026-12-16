@@ -417,6 +417,43 @@ def _positions(n_columns: int, has_remainder: bool) -> list[float]:
     return positions
 
 
+@dataclass(frozen=True)
+class PanelALayout:
+    """How Panel A divides its rectangle. The defaults are this figure's own layout.
+
+    A caller with a different page (the manuscript's Figure 3 puts this panel in
+    a short full-width strip) passes its own instance instead of patching the
+    drawing code.
+
+    Attributes:
+        title_share: Share of the panel height reserved above the matrix.
+        note_share: Share of the panel height reserved below the bars.
+        matrix_share: Share of the remaining body the matrix takes.
+        gap_share: Share of the body between the matrix and the bars.
+        title_pad_pt: Clearance between the matrix and a theme title, in points.
+        caption_drop_pt: Drop from the bars to the baseline of the captions under
+            them, in points. ``None`` keeps the historical arrangement: the top of
+            the captions 0.012 of the figure height below the bars.
+        captions_on_one_line: Print "n = ... papers" on the line of "+N sets"
+            where a block is wide enough to hold both; a block that is not keeps
+            the two-line arrangement.
+        horizontal_y_label: Set the bar axis title upright, on two lines, left of
+            the tick labels, for a bar strip too short to carry it on end.
+        bar_tick_step: Spacing of the bar axis ticks, in the axis' own units, with
+            no tick at the very top of the strip. ``None`` leaves it to matplotlib.
+    """
+
+    title_share: float = 0.090
+    note_share: float = 0.075
+    matrix_share: float = 0.670
+    gap_share: float = 0.045
+    title_pad_pt: float = 4.0
+    caption_drop_pt: float | None = None
+    captions_on_one_line: bool = False
+    horizontal_y_label: bool = False
+    bar_tick_step: float | None = None
+
+
 def draw(
     figure: Figure,
     combinations: pd.DataFrame,
@@ -424,6 +461,7 @@ def draw(
     top_n: int = DEFAULT_TOP_N,
     scale: str = DEFAULT_BAR_SCALE,
     modality_key: bool = False,
+    layout: PanelALayout | None = None,
 ) -> list[TailSummary]:
     """Draw Panel A into ``rect`` and return how each block divides.
 
@@ -440,6 +478,8 @@ def draw(
         modality_key: Draw a one-line key to the dot colours across the top of
             ``rect``, above the theme titles. The strip it takes comes out of the
             matrix and bars, so the rest of the panel keeps its place.
+        layout: How the rectangle is divided; see :class:`PanelALayout`. ``None``
+            draws this figure's own layout.
 
     Returns:
         One :class:`TailSummary` per theme, in figure block order.
@@ -449,6 +489,7 @@ def draw(
     """
     if scale not in BAR_SCALES:
         raise ValueError(f"scale must be one of {BAR_SCALES}, got {scale!r}")
+    layout = layout or PanelALayout()
     left, bottom, width, height = rect
     fig_w, fig_h = figure.get_figwidth(), figure.get_figheight()
     # The key strip is a fixed depth in inches, not a share of the panel, so it
@@ -466,11 +507,11 @@ def draw(
     # bars 14% of their height and cost the page nothing. Restoring the old split
     # would drop the pitch to 11.8 pt; holding 13.6 pt instead would need three
     # quarters of an inch more page.
-    title_h = 0.090 * height
-    note_h = 0.075 * height
+    title_h = layout.title_share * height
+    note_h = layout.note_share * height
     body_h = height - title_h - note_h
-    matrix_h = 0.670 * body_h
-    gap_h = 0.045 * body_h
+    matrix_h = layout.matrix_share * body_h
+    gap_h = layout.gap_share * body_h
     bars_h = body_h - matrix_h - gap_h
 
     matrix_bottom = bottom + note_h + bars_h + gap_h
@@ -581,6 +622,8 @@ def draw(
             rotate_values=rotate_values,
             scale=scale,
             has_remainder=summary.draws_remainder,
+            horizontal_y_label=layout.horizontal_y_label,
+            tick_step=layout.bar_tick_step,
         )
 
         matrix_ax.set_title(
@@ -589,7 +632,7 @@ def draw(
             fontfamily="serif",
             fontweight="bold",
             color=style.INK,
-            pad=4.0,
+            pad=layout.title_pad_pt,
             linespacing=1.15,
         )
 
@@ -598,14 +641,37 @@ def draw(
             return x_cursor + (position + 0.5) / slots[index] * block_w
 
         note_center = _x_of((len(frame) - 1) / 2 if len(frame) else (slots[index] - 1) / 2)
-        _draw_block_note(figure, summary, note_center, bars_bottom, top_n)
+        caption_drop = (
+            0.012 if layout.caption_drop_pt is None else layout.caption_drop_pt / (fig_h * 72.0)
+        )
+        # One line holds both captions only if the theme total, centred under the
+        # columns, ends clear of "+N sets", centred under the remainder column.
+        # Measured per block, so a block that narrows with the data goes back to
+        # two lines instead of printing one caption through the other.
+        one_line = layout.captions_on_one_line and (
+            not summary.draws_remainder
+            or (_x_of(positions[-1]) - note_center) * fig_w
+            >= (
+                _label_width_em(block_note_text(summary))
+                + _label_width_em(f"+{summary.remainder_sets} sets")
+            )
+            * style.FS_NOTE
+            / 72.0
+            / 2
+            + _CAPTION_GAP_IN
+        )
+        caption_va = "top" if layout.caption_drop_pt is None else "baseline"
+        _draw_block_note(
+            figure, summary, note_center, bars_bottom, top_n,
+            drop=caption_drop, own_line=not one_line, va=caption_va,
+        )
         if summary.draws_remainder:
             figure.text(
                 _x_of(positions[-1]),
-                bars_bottom - 0.012,
+                bars_bottom - caption_drop,
                 f"+{summary.remainder_sets} sets",
                 ha="center",
-                va="top",
+                va=caption_va,
                 fontsize=style.FS_NOTE,
                 color=style.SUBTLE,
             )
@@ -774,6 +840,8 @@ def _draw_bars(
     rotate_values: bool = False,
     scale: str = DEFAULT_BAR_SCALE,
     has_remainder: bool = False,
+    horizontal_y_label: bool = False,
+    tick_step: float | None = None,
 ) -> None:
     """Draw one block's bars, on the scale shared by every block.
 
@@ -853,13 +921,28 @@ def _draw_bars(
                 color=style.SUBTLE,
             )
         ax.tick_params(axis="y", labelsize=style.FS_TICK, pad=2.0, colors=style.SUBTLE)
+        if horizontal_y_label:
+            words = ax.get_ylabel().rsplit(" ", 1)
+            ax.set_ylabel(
+                "\n".join(words), rotation=0, ha="right", va="center", labelpad=5.9, linespacing=1.1
+            )
+        if tick_step:
+            ax.set_yticks(np.arange(0.0, y_top - tick_step / 2, tick_step))
     else:
         ax.set_yticks([])
         ax.spines["left"].set_visible(False)
 
 
 def _draw_block_note(
-    figure: Figure, summary: TailSummary, x_center: float, y_bottom: float, top_n: int
+    figure: Figure,
+    summary: TailSummary,
+    x_center: float,
+    y_bottom: float,
+    top_n: int,
+    *,
+    drop: float = 0.012,
+    own_line: bool = True,
+    va: str = "top",
 ) -> None:
     """Print the theme's size under its block.
 
@@ -875,6 +958,10 @@ def _draw_block_note(
     and still prints "+127 sets" beneath itself, so how the columns divide the
     theme is visible without being narrated. ``top_n`` is kept in the signature
     because the run summary and the legend are written from it.
+
+    ``drop`` is the distance from the bars to the first caption line, in figure
+    fraction. ``own_line`` puts this caption a line below "+N sets"; the caller
+    turns it off only for a block it has measured as wide enough for both.
     """
     text = block_note_text(summary)
     # A line below the remainder's "+N sets", not beside it. The two are drawn at
@@ -886,10 +973,10 @@ def _draw_block_note(
     # construction rather than by arithmetic on approximate glyph widths.
     figure.text(
         x_center,
-        y_bottom - 0.012 - _caption_line_drop(figure),
+        y_bottom - drop - (_caption_line_drop(figure) if own_line else 0.0),
         text,
         ha="center",
-        va="top",
+        va=va,
         fontsize=style.FS_NOTE,
         color=style.SUBTLE,
         linespacing=1.25,

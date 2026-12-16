@@ -388,6 +388,7 @@ def _draw_plot(
     y_bottom: float,
     axes_height: float,
     show_x_labels: bool,
+    end_labels: bool = True,
 ) -> None:
     """Draw one of the two plots: its lines, its axes, and its end labels.
 
@@ -405,6 +406,8 @@ def _draw_plot(
             label heights in points into data units.
         show_x_labels: Whether this plot carries the shared x axis' tick labels
             and its title. Only the bottom plot does.
+        end_labels: Whether each line is named at its right-hand end. A caller
+            that keys the lines in a legend instead turns this off.
     """
     first_year, last_year = years[0], years[-1]
 
@@ -495,6 +498,8 @@ def _draw_plot(
     )
     for name in ("top", "right"):
         ax.spines[name].set_visible(False)
+    if not end_labels:
+        return
 
     # Label heights are known in points; convert them into data units so the
     # stacking arithmetic can be done on the y axis.
