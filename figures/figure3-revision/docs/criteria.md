@@ -4,8 +4,8 @@
 > modality-combination panel (now A, with the digital-twin panel B), and "Panel D" is papers
 > per year (now C, with the article-type panel D).
 
-**Status: APPROVED v1.4 (2026-12-04). All decisions in section 9 are resolved by the author.**
-v1.4 adds D-11 (digital twins must meet all four National Academies elements). v1.3 adds D-10 (digital twins demonstrated on simulated patients count). v1.2 reverses D-2 (imaging plus structured clinical variables is no longer multimodal) and renames the clinical row to "Other structured clinical data". v1.1 adds D-8 (modality groups) and D-9 (virtual staining outputs), and records that the
+**Status: APPROVED v1.5 (2026-12-16). All decisions in section 9 are resolved by the author.**
+v1.5 adds D-12 (digital twins must also call their own model a digital twin). v1.4 adds D-11 (digital twins must meet all four National Academies elements). v1.3 adds D-10 (digital twins demonstrated on simulated patients count). v1.2 reverses D-2 (imaging plus structured clinical variables is no longer multimodal) and renames the clinical row to "Other structured clinical data". v1.1 adds D-8 (modality groups) and D-9 (virtual staining outputs), and records that the
 manuscript now covers the LDT route (section 6).
 Machine-readable twin: [`config/criteria.yaml`](../config/criteria.yaml). The two files must
 agree; the YAML carries the IDs the grading agents report against.
@@ -120,7 +120,7 @@ This matches the manuscript's framing of contrastive alignment and cross-modal g
 
 ## 5. Digital twins (`digital_twins`)
 
-**Definition (Panel C), v1.4.** After passing G1–G4, a paper qualifies **only if it demonstrates all four National Academies elements** (DT-B1 to DT-B4; decision D-11, 2026-12-04). Calling the work a digital twin is recorded but is neither sufficient nor required. Static models that render scans or replicate morphology, with no prediction and no updating, are excluded. DT-B2 is met when the model assimilates at least one measurement acquired after initialization. The either-route rule below is kept for the record; it is superseded. *Superseded text:* a paper qualifies by **either route** (D-4). The route is recorded, so the figure can report both the total and the stricter NASEM-route subset.
+**Definition (Panel C), v1.5.** After passing G1–G4, a paper qualifies **only if it calls its own model a digital twin (Route A) and demonstrates all four National Academies elements** (DT-B1 to DT-B4; decisions D-11, 2026-12-04, and D-12, 2026-12-16). Calling the work a digital twin is required but not sufficient. Models that meet all four elements without the term are not counted, so the count is a lower bound. Static models that render scans or replicate morphology, with no prediction and no updating, are excluded. DT-B2 is met when the model assimilates at least one measurement acquired after initialization. The either-route rule below is kept for the record; it is superseded. *Superseded text:* a paper qualifies by **either route** (D-4). The route is recorded, so the figure can report both the total and the stricter NASEM-route subset.
 
 **Route A: self-identified.** The paper presents **its own contribution** as a digital twin, in the title, objective or methods. A twin named in the Background, Discussion or future work does not count.
 
@@ -292,6 +292,7 @@ or takes actions, with limited human direction.
 | **D-10** | Does a digital twin demonstrated only on simulated patients count? | **Yes** (2026-12-03). An implemented framework run on simulated patients passes G1 and G3, and the National Academies elements may be shown on simulated data. The data basis is recorded (DT-S3). A proposal with no implementation still fails (Q-2). |
 
 | **D-11** | Is calling the work a digital twin enough? | **No** (2026-12-04). Only papers that demonstrate all four National Academies elements are included. Supersedes the either-route rule of D-4. |
+| **D-12** | Must the paper also call its own model a digital twin? | **Yes** (2026-12-16). Only Route A papers that meet all four elements are counted. A paper that meets the elements without the term (Le 2016, 28113925) was previously counted; it is now excluded, because no systematic search was made for such papers and a single exception made the set hand-picked. The count is a lower bound. |
 
 ### Resolved follow-ups (2026-11-24)
 

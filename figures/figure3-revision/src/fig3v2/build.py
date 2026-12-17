@@ -72,7 +72,8 @@ def combination_counts() -> pd.DataFrame:
         sel = g[ok & (g[col].astype(str) == "True") & g.sampled_for.str.split("+").apply(lambda a: theme in a)]
         blocks[theme] = sel.modalities_used.map(_modset)
     dt = _dt_table()
-    blocks["digital_twins"] = dt[dt.final_include].modalities.map(_modset)
+    # Only papers that call their own model a digital twin are counted (criteria D-12).
+    blocks["digital_twins"] = dt[dt.final_include & (dt.calls_itself_twin == "yes")].modalities.map(_modset)
     rows = []
     for theme in style.PANEL_A_THEMES:
         vc = blocks[theme][blocks[theme] != ""].value_counts()

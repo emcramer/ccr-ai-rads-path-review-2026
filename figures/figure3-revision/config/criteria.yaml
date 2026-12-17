@@ -6,7 +6,7 @@
 # decision in `decisions` has `resolved: null`.
 version: 1.4
 status: approved
-date: "2026-12-03"   # v1.4: D-11 digital twins must meet all four NASEM elements; v1.3: D-10 simulated patients
+date: "2026-12-16"   # v1.5: D-12 digital twins must also call themselves one; v1.4: D-11 digital twins must meet all four NASEM elements; v1.3: D-10 simulated patients
 
 modalities:   # Panel C rows; keys match trends-figure/config/modalities.yaml except spatial_metabolomics
   # D-8: pathology = anything spatially resolved on a tissue sample (spatial omics included);
@@ -77,7 +77,7 @@ themes:
 
   digital_twins:
     panels: [C, D]
-    definition: "Qualifies only by meeting all four elements of the NASEM definition (route_B). Calling the work a digital twin (route_A) is recorded but is neither sufficient nor required (D-11)."
+    definition: "Qualifies only if the paper calls its own model a digital twin (route_A) and meets all four elements of the NASEM definition (route_B). Self-identification is required but not sufficient (D-11, D-12). The count is a lower bound."
     route_logic: "include if all(route_B)"
     route_A:   # self-identified
       DT-A1: "The paper's own model/system/framework is called a digital (virtual, patient) twin in title, objective or methods. Background/Discussion/future-work naming does not count."
@@ -173,6 +173,7 @@ decisions:   # see docs/criteria.md section 9; resolved: null blocks grading
   D-9: {question: "What does virtual staining cover?", resolved: "H&E converted to any other spatially resolved modality (IHC/mIF stains, spatial proteomic/transcriptomic/metabolomic maps); D-6 stands, label-free input counts for molecular outputs", date: "2026-12-01"}
   D-10: {question: "Does a digital twin demonstrated only on simulated patients count?", resolved: "yes; a framework that is implemented and run on simulated (in silico, synthetic) patients passes G1, the simulated radiology/pathology measurement it consumes passes G3, and each NASEM element (including B2 updating) may be demonstrated on simulated data; the data basis is recorded (DT-S3). A proposal with no implementation still fails (Q-2).", date: "2026-12-03"}
   D-11: {question: "Is calling the work a digital twin enough?", resolved: "no; include only papers that demonstrate all four NASEM elements (B1 patient-specific, B2 updated with later data, B3 predictive, B4 informs a decision compared in the paper's own analysis). Static models that render scans or replicate morphology are excluded. Self-identification is recorded only. Supersedes the either-route rule of D-4.", date: "2026-12-04"}
+  D-12: {question: "Must the paper also call its own model a digital twin?", resolved: "yes; count only route_A papers that meet all four NASEM elements. Papers meeting the elements without the term (e.g., Le 2016, 28113925) are not counted; the count is a lower bound.", date: "2026-12-16"}
   Q-1: {question: "Route A twin must represent a patient/organ/tumor (not a clinician or device)?", resolved: "yes", date: "2026-11-24"}
   Q-2: {question: "Framework proposal with no patient-level analysis passes G1?", resolved: "no (treated as perspective; counts in Panel D only)", date: "2026-11-24"}
   Q-3: {question: "Re-measure Tier 0 under D-2/D-7 before Step 4?", resolved: "yes", date: "2026-11-24"}

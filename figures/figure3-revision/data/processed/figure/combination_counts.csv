@@ -89,7 +89,7 @@ multimodal_integration,clinical_data+ct+genomics+he_histology+mri,5,1,56
 multimodal_integration,clinical_data+genomics+he_histology+ihc+other,5,1,57
 multimodal_integration,clinical_data+genomics+mri+pathology_report+pet,5,1,58
 multimodal_integration,clinical_data+he_histology+mammography+mri+ultrasound,5,1,59
-digital_twins,mri,1,5,1
+digital_twins,mri,1,4,1
 digital_twins,ct,1,2,2
 clinical_fda,mri,1,53,1
 clinical_fda,ultrasound,1,53,2
