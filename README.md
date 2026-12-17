@@ -1,87 +1,42 @@
-# CCR review — AI in radiology and pathology (2026)
+# Applications of artificial intelligence in radiology and pathology for cancer: from task-specific models to digital twins
 
-Supporting materials for the *Clinical Cancer Research* review on artificial intelligence in radiology and pathology.
+Code and data for the figures of the review by Pizurica M, Li Y, Cramer EM, Gevaert O, and Chang YH, submitted to *Clinical Cancer Research*.
 
-## What is here
+## Contents
 
-Current purpose of the repository is to track figures. Each figure lives in its own
-directory under `figures/`, with its own README explaining how to run it:
+| Figure | Where | What it is |
+|---|---|---|
+| Figure 1 | `figures/figure1-combo/` | The full figure (`figure1-combo.svg`) and `build_pdf.py`, which renders it to PDF |
+| | `figures/figure1-radiology/` | Code that builds the radiology row of Figure 1 |
+| Figure 2 | `figures/multimodal_integration_figure_inkstyle_grid.svg` | The figure, drawn by hand as SVG (a horizontal layout is alongside) |
+| Figure 3 | `figures/figure3/` | Per-paper data, the PubMed search, the grading criteria, and `figure3.py`, which draws all six panels |
 
-| Directory | What it builds |
-|---|---|
-| `figures/trends-figure/` | Literature-trends figure: which data modalities each research theme uses (Panel A), and how theme volume moves over time (Panel B) |
-| `figures/clinical-operations/` | FDA authorization-trends figure: cumulative oncology AI device authorizations and authorization pathway, radiology vs. pathology |
-| `figures/trends-clinops-combo/` | Combines the two pipelines above into one four-panel manuscript figure (no drawing code or data of its own — reads each sibling's `data/processed/`) |
-| `figures/figure3/` | **Manuscript Figure 3** (six panels). Run `figure3.py` to reproduce it from the per-paper data; `criteria/` holds the PubMed search and the grading criteria. See its `README.md` |
-| `figures/figure1-radiology/` | Radiology row of manuscript Figure 1: acquisition → preprocessing → models → clinical task pipeline schematic |
-| `figures/figure1-combo/` | Assembles the full two-row Figure 1 (radiology + pathology panels) into a single SVG/PDF/PNG |
+Shared by the figures: `figures/icons/` (icons), `figures/ink_style_guide.md` (colors, fonts and layout rules), and `figures/trends-figure/` (the plotting style and fonts that the Figure 1 radiology row imports).
 
-Data-pipeline figures (`trends-figure`, `clinical-operations`) follow the same layout:
+`figures/trends-figure/`, `figures/clinical-operations/` and `figures/trends-clinops-combo/` hold the pipelines that built Figure 3 in the original submission.
 
-```
-figures/<pipeline>/
-├── config/          search strategy / adjudication inputs (YAML; code reads these)
-├── src/             the pipeline package — fetch, parse, classify, aggregate, plot
-├── docs/            decision log, validation report, figure spec
-├── tests/           unit tests and self-contained fixtures
-├── figures/         rendered figure output (PDF and PNG)
-└── data/processed/  the aggregated tables the figure is drawn from
-```
+## Reproducing the figures
 
-`figures/trends-clinops-combo/` and `figures/figure1-combo/` instead just assemble
-outputs from the pipelines/rows above (`src/`, `docs/`, `figures/`, no `data/` or `config/`).
-`figures/figure1-radiology/` holds hand-authored panels and icons under `assets/`
-rather than a fetch/parse pipeline.
-
-Standalone figures not built by a pipeline:
-
-```
-figures/
-├── ai_pathology_workflow.svg                       pathology workflow schematic
-├── multimodal_integration_figure_inkstyle_grid.svg  multimodal integration figure (grid layout)
-├── multimodal_integration_figure_inkstyle_horiz.svg multimodal integration figure (horizontal layout)
-└── icons/                                           shared icon assets used across figures
-```
-
-Start with each pipeline's own `README.md` for how to run it, and `CODEBOOK.md` (where present) for what every file holds.
-
-The manuscript itself is not tracked here yet.
-
-### Figure Style Guide
-
-A style guide that describes theme, fonts, and aesthetics information is at `figures/ink_style_guide.md`. This guide should be applied to all figures to ensure uniform appearance throughout the manuscript.
-
-Collaborators — and their coding agents — should start from `figures/AGENTS.md`, which
-turns that guide into working instructions: the palette and type tokens in
-copy-pasteable form, how to reuse the existing matplotlib style module, where the
-vendored fonts and approved icons live, and a checklist to run before a figure is
-called done. Agent tools read `AGENTS.md` automatically; for Claude Code, add
-`@figures/AGENTS.md` to your `CLAUDE.md`.
-
-## Data that is deliberately not tracked
-
-The raw corpus is roughly 1.2 GB and would require Git LFS, so it is excluded:
-
-| Excluded | What it is |
-|---|---|
-| `data/raw/**/*.xml` | PubMed E-utilities responses exactly as returned (~1.0 GB) |
-| `data/interim/records.{csv,parquet}` | Parsed records (~141 MB) |
-| `data/processed/pattern_hits.csv` | Per-hit classification intermediate (~25 MB) |
-| `data/processed/paper_labels.csv` | Per-paper label table (~3 MB) |
-
-`data/raw/2026-09-02/manifest.json` **is** tracked — it records exactly which queries
-and date windows produced the corpus, so the raw payloads can be re-fetched and the
-intermediates regenerated by re-running the fetch and parse stages.
-
-## Setup
+**Figure 3** (Python 3.13):
 
 ```bash
-cd figures/trends-figure
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt -e .
-.venv/bin/python -m pytest
+cd figures/figure3
+python3.13 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/python figure3.py
 ```
 
-Re-fetching from PubMed uses NCBI E-utilities. Set `NCBI_API_KEY` in your environment
-for the higher rate limit; the code reads it from there and no key is stored in this
-repository.
+This writes `output/figure3.{pdf,png,svg}`, plus the table behind each panel in `output/tables/`.
+
+**Figure 1, radiology row:**
+
+```bash
+cd figures/figure1-radiology
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt -e ../trends-figure
+.venv/bin/python build.py --output figures/
+```
+
+**Figure 1, full figure as PDF:** `python3 figures/figure1-combo/build_pdf.py` (needs the Cairo library).
+
+**Figure 2** is the SVG file itself; open it in any browser or vector editor.
