@@ -1389,3 +1389,23 @@ data only.
 **Verified.** 442 tests here and 21 in `../trends-clinops-combo` pass; two assertions on the old
 modality strings were updated. The longest row label is now "Structured clinical data" at
 1.389 in, inside the 1.68 in gutter. The combined figure was rebuilt and inspected.
+
+## 2026-12-16 — Figure 3 is drawn in the manuscript's print layout
+
+**What.** `../figure3-revision/src/fig3v2/build.py` now draws the layout of the Figure 3 in
+the revised manuscript (A across the top, B | C | D, E | F, on an 8.5 x 6.97 in canvas)
+instead of the 15.6 in two-column layout. The manuscript figure was laid out by a co-author
+and its script was not available, so every box, type size and offset was measured from the
+PDF, kept at `../figure3-revision/reference/figure3_print.pdf`.
+
+**Deviation.** The layout uses 6 and 7 pt type on the 8.5 in canvas. At the manuscript's
+6.5 in text width that prints near 4.6 and 5.4 pt; the smaller is below the 5 pt floor in
+`figures/AGENTS.md`. Kept at the author's request to match the manuscript figure.
+
+**Where.** `fig3v2.build` only. This project gained two options whose defaults leave its own
+figure as it was: `panel_a.PanelALayout` (height split, upright bar-axis title, captions on
+one line) and `panel_b._draw_plot(end_labels=...)`.
+
+**Verified.** All 247 text items in the rebuilt figure sit within 0.9 pt of the reference.
+The build fails if a label leaves the canvas or overlaps another. 442 tests here, 80 in
+`../clinical-operations` and 21 in `../trends-clinops-combo` pass.
